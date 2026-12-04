@@ -37,6 +37,20 @@ for c in CATS:
     top=Counter(h["rule"] for r in med for h in r["hits"] if h["rule"]!="リスク・副作用の記載なし").most_common(3)
     ws.append([c," ／ ".join(f"{k}：{v}" for k,v in kwtot[c].items()),len(rs),len(med),lv["問題の可能性が高い"],lv["要確認"],lv["目立った問題表現なし"],"、".join(f"{k}({n})" for k,n in top)])
     for cell in ws[ws.max_row]: cell.alignment=WRAP; cell.border=BOX
+ws.append([])
+ws.append(["注意：比較優良・体験談などは語句で検出しているため、医師の解説投稿などで誤検出があります。「1ヶ月後」等は文中にあればビフォーアフターとして検出します（写真の有無は未確認）。"])
+# --- 広告主別（営業先リスト）
+wa = wb.create_sheet("広告主別")
+header(wa, ["広告主","診療科","配信中の広告（取得分）","最古の掲載開始日","問題の可能性が高い","要確認","主な指摘"],[34,30,12,14,12,10,50])
+by=defaultdict(list)
+for r in rows:
+    if r["medical"]: by[r["advertiser"]].append(r)
+for adv, rs in sorted(by.items(), key=lambda kv:(-len(kv[1]), kv[0])):
+    lv=Counter(r["level"] for r in rs)
+    top=Counter(h["rule"] for r in rs for h in r["hits"] if h["rule"]!="リスク・副作用の記載なし").most_common(3)
+    wa.append([adv,"、".join(sorted({r["cat"] for r in rs})),len(rs),min((r["start"] or "9999") for r in rs),lv["問題の可能性が高い"],lv["要確認"],"、".join(k for k,_ in top)])
+    for cell in wa[wa.max_row]: cell.alignment=WRAP; cell.border=BOX
+wa.auto_filter.ref=f"A1:G{wa.max_row}"
 # --- 判定基準
 wb2 = wb.create_sheet("判定基準と根拠")
 header(wb2, ["指摘区分","重さ","検出する表現（正規表現）","根拠条文","ガイドラインの記載（抜粋）"],[20,8,50,36,70])
