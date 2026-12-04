@@ -8,6 +8,18 @@ sys.path.insert(0, __import__("os").path.dirname(__file__))
 from judge import RULES
 
 src, dst, asof = sys.argv[1], sys.argv[2], sys.argv[3]
+IMGDIR = sys.argv[4] if len(sys.argv) > 4 else None  # site/ フォルダ（img/... を含む）
+import os, tempfile
+from PIL import Image as PImage
+from openpyxl.drawing.image import Image as XImage
+THUMB = tempfile.mkdtemp()
+def thumb(rel):
+    if not IMGDIR or not rel: return None
+    p = os.path.join(IMGDIR, rel)
+    if not os.path.exists(p): return None
+    im = PImage.open(p).convert("RGB"); im.thumbnail((150, 150))
+    out = os.path.join(THUMB, os.path.basename(p)); im.save(out, quality=80)
+    return out
 rows = json.load(open(src))
 CATS = ["美容外科","美容皮膚科","眼科","歯科（審美・矯正）","AGA・薄毛","医療ダイエット","婦人科・その他自由診療"]
 FILL = {"問題の可能性が高い":"F8D7DA","要確認":"FFF3CD","目立った問題表現なし":"D1E7DD","対象外（医療機関以外）":"E9ECEF"}
@@ -62,19 +74,22 @@ wb2.append(["出典","","医療広告規制におけるウェブサイト等の�
 for row in wb2.iter_rows(min_row=2):
     for cell in row: cell.alignment=WRAP
 # --- 診療科別
-COLS=["判定","広告主","広告文（抜粋）","掲載開始日","検索キーワード","指摘（区分：該当表現）","根拠条文","広告ライブラリ"]
-W=[16,26,70,12,14,40,40,20]
+COLS=["画像","判定","広告主","広告文（抜粋）","掲載開始日","検索キーワード","指摘（区分：該当表現）","根拠条文","広告ライブラリ","画像内の文字（OCR）"]
+W=[22,16,26,70,12,14,40,40,20,50]
 order={"問題の可能性が高い":0,"要確認":1,"目立った問題表現なし":2,"対象外（医療機関以外）":3}
 for c in CATS:
     s=wb.create_sheet(c.replace("（","(").replace("）",")")[:30])
-    header(s,COLS,W); s.auto_filter.ref=f"A1:H1"
+    header(s,COLS,W); 
     for r in sorted([r for r in rows if r["cat"]==c], key=lambda r:(order[r["level"]], r["advertiser"])):
-        s.append([r["level"],r["advertiser"],r["text"],r["start"],r["kw"],
+        s.append(["" if r.get("image") else ("動画広告" if r.get("video") else ""),r["level"],r["advertiser"],r["text"],r["start"],r["kw"],
                   "\n".join(f'{h["rule"]}：{h["match"]}' for h in r["hits"]),
-                  "\n".join(sorted({h["law"] for h in r["hits"]})), "広告を開く"])
+                  "\n".join(sorted({h["law"] for h in r["hits"]})), "広告を開く", r.get("ocr","")[:500]])
         i=s.max_row
         for cell in s[i]: cell.alignment=WRAP; cell.border=BOX
-        s.cell(row=i,column=1).fill=PatternFill("solid",fgColor=FILL[r["level"]])
-        link=s.cell(row=i,column=8); link.hyperlink=r["url"]; link.font=Font(color="0563C1",underline="single")
-    s.auto_filter.ref=f"A1:H{s.max_row}"
+        s.cell(row=i,column=2).fill=PatternFill("solid",fgColor=FILL[r["level"]])
+        link=s.cell(row=i,column=9); link.hyperlink=r["url"]; link.font=Font(color="0563C1",underline="single")
+        t=thumb(r.get("image"))
+        if t:
+            xi=XImage(t); s.add_image(xi, f"A{i}"); s.row_dimensions[i].height=max(118, xi.height*0.75+4)
+    s.auto_filter.ref=f"A1:J{s.max_row}"
 wb.save(dst); print("saved", dst)
