@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>医療系Meta広告 規制チェック</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a compliance review file for an ad sales team, sober and dense
+   IDEA a regulator's inspection sheet: each ad pinned with a coloured verdict tag and the clause it trips
+   PICTURE the verdict mix per specialty as full-width stacked bars, then the ad wall itself
+   COLOUR transit green ground up top, white below; coral for likely violations, amber for review, lime-white for clear
+   TYPE Inter Tight for figures, Noto Sans JP for text
+   LAYOUT finding + figures + bars across the first screen; filters; card grid (4 / 2 / 1 columns) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#14201c,#e8efec);--mute:light-dark(#5b6b65,#9fb0a9);--line:light-dark(#dfe7e3,#26332e);--card:light-dark(#ffffff,#16201c);--top:#00463c;--topink:#ffffff;--lime:#e6f5c8;--red:#ff6f59;--amb:#f2b631;--ok:#7cc4a0;--na:light-dark(#c9d3cf,#3a4844)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--top);color:var(--topink)}
+.top h1{font:700 clamp(28px,4vw,44px)/1.15 "Noto Sans JP",sans-serif;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance;max-width:28em}
+.top p{margin:0;max-width:62em;color:#d6e8e1}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px 28px;margin:28px 0 24px;border-top:1px solid #2f6a5f;padding-top:18px}
+.figs b{display:block;font:700 clamp(30px,4vw,44px)/1 "Inter Tight",sans-serif;color:var(--lime)}
+.figs span{font-size:14px;color:#cfe3db}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:14px;background:none;border:0;color:inherit;padding:4px 0;cursor:pointer;text-align:left;font-family:inherit}
+.bar:hover .track,.bar:focus-visible .track{outline:2px solid var(--lime);outline-offset:2px}
+.track{display:flex;height:22px;border-radius:3px;overflow:hidden;background:#0b3a32}
+.track i{display:block;height:100%}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:#cfe3db;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#cfe3db;margin-top:12px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.r{background:var(--red)}.a{background:var(--amb)}.g{background:var(--ok)}.n{background:#5f7a72}
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.ctl .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 14px "Noto Sans JP",sans-serif;min-height:40px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--top);color:#fff;border-color:var(--top)}
+.chip:focus-visible,#q:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#q,select{font:16px "Noto Sans JP",sans-serif;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+#q{flex:1 1 14em}
+.count{font-size:14px;color:var(--mute);margin-left:auto;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:7.5em minmax(0,1fr) 3.5em}}
+.ad{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.tag{font:700 13px "Noto Sans JP",sans-serif;padding:7px 12px;color:#14201c}
+.tag.r{background:var(--red)}.tag.a{background:var(--amb)}.tag.g{background:var(--ok)}.tag.n{background:var(--na);color:var(--ink)}
+.shot{display:block;background:#f3f5f4;aspect-ratio:3/4;overflow:hidden;border-bottom:1px solid var(--line)}
+.shot{aspect-ratio:1/1}
+.shot img{width:100%;height:100%;object-fit:contain;display:block;background:#f3f5f4}
+.shot.card img{object-fit:cover;object-position:top}
+.thumbs{display:flex;gap:6px;padding:8px 14px 0;overflow-x:auto}
+.thumbs button{flex:none;width:52px;height:52px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#f3f5f4;cursor:pointer}
+.thumbs button[aria-pressed=true]{border-color:var(--red)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.shot.none{display:grid;place-items:center;color:#5b6b65;font-size:13px;padding:16px;text-align:center}
+.body{padding:12px 14px 14px;display:grid;gap:8px;font-size:14px}
+.body h3{margin:0;font-size:15px;line-height:1.35}
+.meta{color:var(--mute);font-size:13px}
+.hits{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.hits li{border-left:3px solid var(--line);padding-left:8px;line-height:1.45}
+.hits li.hi{border-color:var(--red)}.hits li.md{border-color:var(--amb)}
+.hits b{font-weight:700}.hits q{color:var(--mute);font-size:13px;display:block}
+.hits small{display:block;color:var(--mute);font-size:13px}
+details{font-size:13px;color:var(--mute)}summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+.lib{font-size:13px;margin-top:auto}
+.note{margin:0;padding:8px 10px;border-radius:6px;background:color-mix(in srgb,var(--red) 14%,transparent);font-size:13px;line-height:1.5}
+.pager{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:24px}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.notes{border-top:1px solid var(--line)}
+.notes h2{font-size:22px;margin:0 0 12px}
+.notes ul{margin:0;padding-left:1.2em;max-width:70em}
+.notes li{margin:4px 0}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1 id="hl">医療系のMeta広告、医療機関分の約半数に規制上の問題の可能性</h1>
+<p>Meta広告ライブラリで日本に配信中の医療系広告を集め、広告文と画像内の文字を医療広告等ガイドライン（厚生労働省、令和8年3月30日最終改正）に照らして一次判定しました。取得日 2026年12月4日。</p>
+<div class="figs" id="figs"></div>
+<div class="bars" id="bars" aria-label="診療科別の判定の内訳（クリックで絞り込み）"></div>
+<div class="key"><span><i class="r"></i>問題の可能性が高い</span><span><i class="a"></i>要確認</span><span><i class="g"></i>目立った問題表現なし</span><span><i class="n"></i>対象外（医療機関以外）</span></div>
+</div></header>
+<nav class="ctl" aria-label="絞り込み"><div class="wrap">
+<div class="chips" id="lv"></div>
+<select id="cat" aria-label="診療科"></select>
+<input id="q" type="search" placeholder="広告主・広告文・指摘で検索" aria-label="検索">
+<span class="count" id="count"></span>
+</div></nav>
+<main class="band"><div class="wrap"><div class="grid" id="grid"></div><div class="pager" id="pager"></div></div></main>
+<section class="band notes"><div class="wrap">
+<h2>判定の前提と限界</h2>
+<ul>
+<li>Meta広告は有料のスポンサー表示のため、ガイドライン第3-3 2の限定解除要件①（「インターネット上のバナー広告…スポンサーとして表示されるもの…は、①を満たさない」）を満たしません。広告そのものには広告可能事項しか載せられない前提で判定しています。</li>
+<li>判定は語句による機械的な一次判定です。画像内の文字はOCRで読み取っており誤読があるため、画像由来の指摘はすべて「要確認」扱いです。写真そのもの（ビフォーアフター写真の有無など）は画像を見て確認してください。</li>
+<li>動画広告は静止画を取得できなかったものがあります。広告ライブラリのリンクから確認できます。</li>
+<li>リンク先のLPやInstagramプロフィールは確認していません。最終判断は所管の保健所・自治体が行います。</li>
+<li>根拠資料：<a href="https://www.mhlw.go.jp/content/001683594.pdf">医療広告等ガイドライン</a>／<a href="https://www.mhlw.go.jp/content/001683116.pdf">医療広告規制におけるウェブサイト等の事例解説書（第6版）</a></li>
+</ul>
+</div></section>
+<script>
+{
+const LV=["問題の可能性が高い","要確認","目立った問題表現なし","対象外（医療機関以外）"];
+const CL={"問題の可能性が高い":"r","要確認":"a","目立った問題表現なし":"g","対象外（医療機関以外）":"n"};
+const CATS=["美容外科","美容皮膚科","眼科","歯科（審美・矯正）","AGA・薄毛","医療ダイエット","婦人科・その他自由診療"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st={lv:new Set(LV.slice(0,3)),cat:"",q:"",page:0};const PER=48;let D=[];
+const $=id=>document.getElementById(id);
+function head(){
+  const med=D.filter(r=>r.medical);const hi=med.filter(r=>r.level===LV[0]).length;
+  const pct=Math.round(hi/med.length*100);
+  $("hl").textContent=`医療系のMeta広告、医療機関の${pct}%に規制上の問題の可能性`;
+  const img=D.filter(r=>r.image).length;
+  $("figs").innerHTML=[[med.length,"判定した医療機関の広告"],[hi,"問題の可能性が高い"],[med.filter(r=>r.level===LV[1]).length,"要確認"],[img,"画像を取得した広告"]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join("");
+  $("bars").innerHTML=CATS.map(c=>{const rs=D.filter(r=>r.cat===c);const t=rs.length||1;const m=rs.filter(r=>r.medical);
+    const segs=LV.map(l=>{const n=rs.filter(r=>r.level===l).length;return n?`<i class="${CL[l]}" style="width:${n/t*100}%" title="${l} ${n}件"></i>`:""}).join("");
+    const p=m.length?Math.round(m.filter(r=>r.level===LV[0]).length/m.length*100):0;
+    return `<button class="bar" data-cat="${esc(c)}"><span>${esc(c)}</span><span class="track">${segs}</span><em>${p}%</em></button>`}).join("");
+  $("bars").addEventListener("click",e=>{const b=e.target.closest(".bar");if(!b)return;st.cat=b.dataset.cat;$("cat").value=st.cat;st.page=0;render();$("grid").scrollIntoView({behavior:"smooth"})});
+}
+function controls(){
+  $("lv").innerHTML=LV.map(l=>`<button class="chip" aria-pressed="${st.lv.has(l)}" data-l="${esc(l)}">${esc(l)}</button>`).join("");
+  $("lv").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const l=b.dataset.l;st.lv.has(l)?st.lv.delete(l):st.lv.add(l);b.setAttribute("aria-pressed",st.lv.has(l));st.page=0;render()};
+  $("cat").innerHTML=`<option value="">すべての診療科</option>`+CATS.map(c=>`<option>${esc(c)}</option>`).join("");
+  $("cat").onchange=e=>{st.cat=e.target.value;st.page=0;render()};
+  $("q").oninput=e=>{st.q=e.target.value.trim();st.page=0;render()};
+}
+function card(r){
+  const hits=r.hits.filter(h=>h.rule!=="リスク・副作用の記載なし");const risk=r.hits.some(h=>h.rule==="リスク・副作用の記載なし");
+  const li=hits.map(h=>`<li class="${h.sev==="高"?"hi":"md"}"><b>${esc(h.rule)}</b>：${esc(h.match)}<small>${esc(h.law)}</small><q>${esc(h.quote)}</q></li>`).join("")+(risk?`<li class="md"><b>リスク・副作用の記載なし</b><small>GL第3-3 2③④（Meta広告では限定解除不可）</small></li>`:"");
+  const views=r.image?[r.image]:[];
+  const shot=views.length?`<div class="shot${r.isCard?" card":""}"><img loading="lazy" src="${esc(views[0])}" alt="${esc(r.advertiser)}の広告画像"></div>${views.length>1?`<div class="thumbs">${views.map((v,i)=>`<button type="button" data-src="${esc(v)}" aria-pressed="${i===0}" aria-label="${v===r.card?"広告カード全体":"画像"+(i+1)}"><img loading="lazy" src="${esc(v)}" alt=""></button>`).join("")}</div>`:""}`:`<div class="shot none">${r.video?"動画広告（静止画なし）":"画像なし"}<br>広告ライブラリで確認</div>`;
+  return `<article class="ad"><div class="tag ${CL[r.level]}">${esc(r.level)}</div>${shot}<div class="body"><h3>${esc(r.advertiser)}</h3><div class="meta">${esc(r.cat)}・「${esc(r.kw)}」で検索・掲載開始 ${esc(r.start||"不明")}${r.video?"・動画":""}</div>${r.note?`<p class="note">${esc(r.note)}</p>`:""}${li?`<ul class="hits">${li}</ul>`:""}<details><summary>広告文を読む</summary>${esc(r.text)}</details>${r.ocr?`<details><summary>画像内の文字（OCR・誤読あり）</summary>${esc(r.ocr)}</details>`:""}<a class="lib" href="${esc(r.url)}" target="_blank" rel="noopener">広告ライブラリで開く ↗</a></div></article>`;
+}
+function render(){
+  const q=st.q.toLowerCase();
+  const rs=D.filter(r=>st.lv.has(r.level)&&(!st.cat||r.cat===st.cat)&&(!q||(r.advertiser+" "+r.text+" "+r.hits.map(h=>h.rule+h.match).join(" ")).toLowerCase().includes(q)));
+  const pages=Math.max(1,Math.ceil(rs.length/PER));st.page=Math.min(st.page,pages-1);
+  $("count").textContent=`${rs.length}件`;
+  $("grid").innerHTML=rs.length?rs.slice(st.page*PER,(st.page+1)*PER).map(card).join(""):`<div class="empty">条件に合う広告はありません</div>`;
+  $("pager").innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<button class="chip" aria-pressed="${i===st.page}" data-p="${i}">${i+1}</button>`).join(""):"";
+}
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".thumbs button");if(!b)return;const ad=b.closest(".ad");const sh=ad.querySelector(".shot");sh.querySelector("img").src=b.dataset.src;sh.classList.toggle("card",b.getAttribute("aria-label")==="広告カード全体");ad.querySelectorAll(".thumbs button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+$("pager").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;st.page=+b.dataset.p;render();$("grid").scrollIntoView()};
+const ord={"問題の可能性が高い":0,"要確認":1,"目立った問題表現なし":2,"対象外（医療機関以外）":3};
+fetch("data.json").then(r=>r.json()).then(d=>{D=d.sort((a,b)=>ord[a.level]-ord[b.level]||(b.hits.length-a.hits.length));head();controls();render()}).catch(()=>{$("grid").innerHTML=`<div class="empty">データを読み込めませんでした</div>`});
+}
+</script>
+</body>
+</html>
