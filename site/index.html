@@ -70,6 +70,7 @@ a{color:inherit}
 .hits small{display:block;color:var(--mute);font-size:13px}
 details{font-size:13px;color:var(--mute)}summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
 .lib{font-size:13px;margin-top:auto}
+.note{margin:0;padding:8px 10px;border-radius:6px;background:color-mix(in srgb,var(--red) 14%,transparent);font-size:13px;line-height:1.5}
 .pager{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:24px}
 .empty{padding:40px;text-align:center;color:var(--mute)}
 .notes{border-top:1px solid var(--line)}
@@ -133,9 +134,9 @@ function controls(){
 function card(r){
   const hits=r.hits.filter(h=>h.rule!=="リスク・副作用の記載なし");const risk=r.hits.some(h=>h.rule==="リスク・副作用の記載なし");
   const li=hits.map(h=>`<li class="${h.sev==="高"?"hi":"md"}"><b>${esc(h.rule)}</b>：${esc(h.match)}<small>${esc(h.law)}</small><q>${esc(h.quote)}</q></li>`).join("")+(risk?`<li class="md"><b>リスク・副作用の記載なし</b><small>GL第3-3 2③④（Meta広告では限定解除不可）</small></li>`:"");
-  const views=[...(r.creatives||[]),...(r.card?[r.card]:[])];
-  const shot=views.length?`<div class="shot${r.creatives&&r.creatives.length?"":" card"}"><img loading="lazy" src="${esc(views[0])}" alt="${esc(r.advertiser)}の広告画像"></div>${views.length>1?`<div class="thumbs">${views.map((v,i)=>`<button type="button" data-src="${esc(v)}" aria-pressed="${i===0}" aria-label="${v===r.card?"広告カード全体":"画像"+(i+1)}"><img loading="lazy" src="${esc(v)}" alt=""></button>`).join("")}</div>`:""}`:`<div class="shot none">${r.video?"動画広告（静止画なし）":"画像なし"}<br>広告ライブラリで確認</div>`;
-  return `<article class="ad"><div class="tag ${CL[r.level]}">${esc(r.level)}</div>${shot}<div class="body"><h3>${esc(r.advertiser)}</h3><div class="meta">${esc(r.cat)}・「${esc(r.kw)}」で検索・掲載開始 ${esc(r.start||"不明")}${r.video?"・動画":""}</div>${li?`<ul class="hits">${li}</ul>`:""}<details><summary>広告文を読む</summary>${esc(r.text)}</details>${r.ocr?`<details><summary>画像内の文字（OCR・誤読あり）</summary>${esc(r.ocr)}</details>`:""}<a class="lib" href="${esc(r.url)}" target="_blank" rel="noopener">広告ライブラリで開く ↗</a></div></article>`;
+  const views=r.image?[r.image]:[];
+  const shot=views.length?`<div class="shot${r.isCard?" card":""}"><img loading="lazy" src="${esc(views[0])}" alt="${esc(r.advertiser)}の広告画像"></div>${views.length>1?`<div class="thumbs">${views.map((v,i)=>`<button type="button" data-src="${esc(v)}" aria-pressed="${i===0}" aria-label="${v===r.card?"広告カード全体":"画像"+(i+1)}"><img loading="lazy" src="${esc(v)}" alt=""></button>`).join("")}</div>`:""}`:`<div class="shot none">${r.video?"動画広告（静止画なし）":"画像なし"}<br>広告ライブラリで確認</div>`;
+  return `<article class="ad"><div class="tag ${CL[r.level]}">${esc(r.level)}</div>${shot}<div class="body"><h3>${esc(r.advertiser)}</h3><div class="meta">${esc(r.cat)}・「${esc(r.kw)}」で検索・掲載開始 ${esc(r.start||"不明")}${r.video?"・動画":""}</div>${r.note?`<p class="note">${esc(r.note)}</p>`:""}${li?`<ul class="hits">${li}</ul>`:""}<details><summary>広告文を読む</summary>${esc(r.text)}</details>${r.ocr?`<details><summary>画像内の文字（OCR・誤読あり）</summary>${esc(r.ocr)}</details>`:""}<a class="lib" href="${esc(r.url)}" target="_blank" rel="noopener">広告ライブラリで開く ↗</a></div></article>`;
 }
 function render(){
   const q=st.q.toLowerCase();
