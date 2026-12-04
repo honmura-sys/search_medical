@@ -1,0 +1,208 @@
+{
+ "https://ohisamakodomo-cl.jp/": {
+  "url": "https://ohisamakodomo-cl.jp/",
+  "status": 200,
+  "final_url": "https://ohisamakodomo-cl.jp/",
+  "title": "おひさまこどもクリニック | 福山市の小児科・小児外科・小児神経内科・アレルギー科",
+  "meta_pixel_ids": [],
+  "meta_events": [],
+  "ga4": [
+   "G-7CJ51RJYC5"
+  ],
+  "ua": [],
+  "google_ads": [],
+  "gtm": [],
+  "line_tag": [],
+  "other_tags": [],
+  "tel": [
+   "0849553220"
+  ],
+  "line": [],
+  "rsv": [],
+  "forms": 0,
+  "words": [
+   "予約"
+  ],
+  "blocked_hosts": [
+   "webfonts.xserver.jp",
+   "cdnjs.cloudflare.com"
+  ]
+ },
+ "https://www.sakuradent.jp/lp/?utm_source=instagram&utm_medium=display&utm_campaign=ig_ta": {
+  "url": "https://www.sakuradent.jp/lp/?utm_source=instagram&utm_medium=display&utm_campaign=ig_ta",
+  "status": 200,
+  "final_url": "https://sakuradent.jp/lp/?utm_source=instagram&utm_medium=display&utm_campaign=ig_ta",
+  "title": "マウスピース矯正 | 府中市のさくら歯科クリニック | 土曜も診療",
+  "meta_pixel_ids": [
+   "1227920292478027"
+  ],
+  "meta_events": [
+   "PageView"
+  ],
+  "ga4": [
+   "G-8W2C5BGFBB"
+  ],
+  "ua": [],
+  "google_ads": [
+   "AW-16690719728"
+  ],
+  "gtm": [
+   "GTM-M6C89MK2"
+  ],
+  "line_tag": [],
+  "other_tags": [],
+  "tel": [
+   "0847540145"
+  ],
+  "line": [],
+  "rsv": [
+   "https://reservation.stransa.co.jp/3b9ebb934c60cac1c846fb0cf8a15608"
+  ],
+  "forms": 0,
+  "words": [
+   "お電話",
+   "お問い合わせ",
+   "予約"
+  ],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net",
+   "www.google.com",
+   "reservation.stransa.co.jp",
+   "ad.doubleclick.net",
+   "analytics.google.com",
+   "stats.g.doubleclick.net",
+   "w2-c9dea2a81a9e4d3c963d5887958afeb5.ecs.eu-west-1.on.aws",
+   "vwdb33u4tj1q.cloud.run"
+  ]
+ },
+ "https://ochi-dentalclinic.com/": {
+  "url": "https://ochi-dentalclinic.com/",
+  "status": 200,
+  "final_url": "https://ochi-dentalclinic.com/",
+  "title": "広島県福山市の歯科医院｜越智歯科昭和町医院",
+  "meta_pixel_ids": [],
+  "meta_events": [],
+  "ga4": [
+   "G-0JC9W5S2R7"
+  ],
+  "ua": [],
+  "google_ads": [],
+  "gtm": [
+   "GTM-T52GW7T"
+  ],
+  "line_tag": [],
+  "other_tags": [],
+  "tel": [
+   "084-920-0202"
+  ],
+  "line": [],
+  "rsv": [
+   "https://ssl.haisha-yoyaku.jp/s3000590/login/serviceAppoint/index?SIT%20E_CODE=hp",
+   "https://ssl.haisha-yoyaku.jp/s3000590/login/serviceAppoint/index?SITE_CODE=hp"
+  ],
+  "forms": 0,
+  "words": [
+   "ネット予約",
+   "お電話",
+   "予約"
+  ],
+  "blocked_hosts": [
+   "cdnjs.cloudflare.com",
+   "cdn.jsdelivr.net",
+   "console.nomoca-ai.com",
+   "code.jquery.com",
+   "www.google.com"
+  ]
+ },
+ "https://minamiaoyama-mouthpiece.com/": {
+  "url": "https://minamiaoyama-mouthpiece.com/",
+  "status": 200,
+  "final_url": "https://minamiaoyama-mouthpiece.com/",
+  "title": "福山のマウスピース矯正・インビザライン｜南青山マウスピース矯正歯科 福山院",
+  "meta_pixel_ids": [
+   "1494305599234537"
+  ],
+  "meta_events": [
+   "PageView"
+  ],
+  "ga4": [
+   "G-WE9G8E9ZGD"
+  ],
+  "ua": [],
+  "google_ads": [],
+  "gtm": [
+   "GTM-TGTKPTRK"
+  ],
+  "line_tag": [],
+  "other_tags": [
+   "Microsoft Clarity"
+  ],
+  "tel": [],
+  "line": [
+   "https://line.me/R/ti/p/@miyabikai_kyousei"
+  ],
+  "rsv": [
+   "https://connect.kireipass.jp/clinics/minamiaoyama-dc/menus"
+  ],
+  "forms": 0,
+  "words": [
+   "LINE",
+   "無料カウンセリング",
+   "予約"
+  ],
+  "blocked_hosts": [
+   "maps.google.com",
+   "www.clarity.ms",
+   "7r-3c0d146726ae4cb698a4c85f7b2ff5f9.ecs.us-west-2.on.aws",
+   "vwdb33u4tj1q.cloud.run",
+   "s.w.org",
+   "connect.facebook.net"
+  ]
+ },
+ "http://araki-cl.com/": {
+  "url": "http://araki-cl.com/",
+  "error": "page.goto: net::ERR_NAME_NOT_RESOLVED at http://araki-cl.com/",
+  "blocked_hosts": [
+   "araki-cl.com"
+  ]
+ },
+ "https://www.araki-cl.com/": {
+  "url": "https://www.araki-cl.com/",
+  "status": 200,
+  "final_url": "https://www.araki-cl.com/",
+  "title": "トップページ | 荒木医院",
+  "meta_pixel_ids": [],
+  "meta_events": [],
+  "ga4": [
+   "G-WGJ35Q36CC"
+  ],
+  "ua": [
+   "UA-22935310-43"
+  ],
+  "google_ads": [],
+  "gtm": [
+   "GTM-P6325P3H"
+  ],
+  "line_tag": [],
+  "other_tags": [],
+  "tel": [
+   "084-922-0199"
+  ],
+  "line": [],
+  "rsv": [],
+  "forms": 0,
+  "words": [
+   "LINE",
+   "予約"
+  ],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net",
+   "cdnjs.cloudflare.com",
+   "code.jquery.com",
+   "www.google.com",
+   "ad.doubleclick.net",
+   "analytics.google.com",
+   "stats.g.doubleclick.net"
+  ]
+ }
+}
