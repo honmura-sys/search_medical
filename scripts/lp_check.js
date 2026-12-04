@@ -34,7 +34,7 @@ const uniq = a => [...new Set(a.filter(Boolean))];
         const as=[...document.querySelectorAll('a')]; const h=as.map(a=>a.href);
         const tel=[...new Set(h.filter(x=>x.startsWith('tel:')).map(x=>x.slice(4)))];
         const line=[...new Set(h.filter(x=>/line\.me|lin\.ee/.test(x)))];
-        const rsv=[...new Set(h.filter(x=>/epark|dentamap|haisha-yoyaku|airrsv|reserva|hotpepper|caloo|ssl\.|yoyaku|reserve|booking|stores\.jp|coubic|select-type|jmty|medical-force|clinics|cs-kiosk|apo-toolboxes|toreta|rsv/.test(x)&&!/line\.me/.test(x)))].slice(0,5);
+        const rsv=[...new Set(h.filter(x=>/epark|dentamap|haisha-yoyaku|airrsv|reserva|hotpepper|caloo|ssl\.|yoyaku|reserve|booking|stores\.jp|coubic|select-type|jmty|medical-force|clinics|cs-kiosk|apo-toolboxes|toreta|reserv/.test(x)&&!/line\.me/.test(x)))].slice(0,5);
         const forms=[...document.querySelectorAll('form')].filter(f=>f.querySelectorAll('input:not([type=hidden]),textarea,select').length>=2).length;
         const txt=document.body.innerText;
         const words=['Web予約','WEB予約','ネット予約','オンライン予約','LINE','友だち追加','お電話','電話予約','無料カウンセリング','お問い合わせ','資料請求','申し込','予約'].filter(w=>txt.includes(w));
