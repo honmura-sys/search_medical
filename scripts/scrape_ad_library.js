@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
-const src=fs.readFileSync('scrape.js','utf8');
+const src=fs.readFileSync(__dirname+'/keywords_and_parser.js','utf8');
 const Q=eval('('+src.match(/const Q = (\{[\s\S]*?\n\});/)[1]+')');
 const parse=eval('('+src.match(/function parse\(t\)\{[\s\S]*?\n\}/)[0]+')');
 async function run(kw){
