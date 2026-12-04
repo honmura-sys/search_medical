@@ -13,7 +13,7 @@ LOC = {"三原": r"三原|本郷", "尾道": r"尾道|御調|みつぎ|因島|�
 M = {1:(r"越智眼科",0,"眼科"),2:(r"みはら眼科|神辺クリニック",0,"眼科"),3:(r"幸の鳥",0,"婦人科・その他自由診療"),4:(r"よしだレディース",0,"婦人科・その他自由診療"),
  5:(r"かた・?ひざ・?こし",0,"婦人科・その他自由診療"),6:(r"河底",0,"歯科（審美・矯正）"),7:(r"クラーク矯正",0,"歯科（審美・矯正）"),8:(r"マコト矯正",0,"歯科（審美・矯正）"),
  9:(r"おのみち矯正",0,"歯科（審美・矯正）"),10:(r"いしいクリニック",1,"婦人科・その他自由診療"),11:(r"福山南病院",0,"婦人科・その他自由診療"),12:(r"村上記念病院",1,"婦人科・その他自由診療"),
- 13:(r"宗斉会",0,"婦人科・その他自由診療"),14:(r"福山検診所",0,"婦人科・その他自由診療"),15:(r"興生総合病院",0,"婦人科・その他自由診療"),16:(r"ささき皮膚科",1,"美容皮膚科"),
+ 13:(r"宗斉会",0,"婦人科・その他自由診療"),14:(r"福山検診所|中国労働衛生協会",0,"婦人科・その他自由診療"),15:(r"興生総合病院",0,"婦人科・その他自由診療"),16:(r"ささき皮膚科",1,"美容皮膚科"),
  17:(r"梅田形成",0,"美容外科"),18:(r"小林歯科",1,"歯科（審美・矯正）"),19:(r"まつだ歯科",1,"歯科（審美・矯正）"),20:(r"たなかクリニック",1,"AGA・薄毛"),
  21:(r"セントラル病院",1,"婦人科・その他自由診療"),22:(r"おおつき内科",0,"その他"),23:(r"やまぐち皮ふ科",1,"美容皮膚科"),24:(r"しんぞうクリニック",0,"その他"),
  25:(r"沼南クリニック|しんがい内科",0,"その他"),26:(r"あおば歯科",1,"歯科（審美・矯正）"),27:(r"いとう歯科",1,"歯科（審美・矯正）"),28:(r"湘南美容",1,"美容外科"),
@@ -38,7 +38,10 @@ for r in res:
 
 thin = Side(style="thin", color="BBBBBB"); BOX = Border(left=thin,right=thin,top=thin,bottom=thin)
 WRAP = Alignment(wrap_text=True, vertical="top"); HEAD = PatternFill("solid", fgColor="1F3A5F")
-FILL = {"あり":"F8D7DA","なし":"E9ECEF","要再確認":"FFF3CD"}
+FILL = {"あり":"F8D7DA","なし":"E9ECEF","要再確認":"FFF3CD","関連広告のみ":"FFF3CD","あり（提携先が出稿）":"F8D7DA","関連法人が出稿":"FFF3CD"}
+OVR = {6: ("関連広告のみ", "院長の河底晴紀氏が登壇する歯科医師向けセミナーの広告（広告主：MID-G）。患者向けの医院広告ではない"),
+       25: ("あり（提携先が出稿）", "沼南クリニックのダイエット外来を提携先のフィットネス（healthup_fitness_smile）が、医療アートメイクを提携先（hana.artmake）が広告。医院自身のページの広告は見つからず"),
+       14: ("関連法人が出稿", "中国労働衛生協会（福山本部）がページ紹介型の広告を配信。福山検診所の名前は広告文になく、関係は要確認")}
 def header(ws, cols, widths):
     ws.append(cols)
     for i,(c,w) in enumerate(zip(cols,widths),1):
@@ -61,6 +64,7 @@ for no in sorted(clinics):
     hits = "、".join(sorted({h["rule"] for a in ads for h in a["hits"] if h["rule"]!="リスク・副作用の記載なし"}))
     note = "チェーン：福山院を名指しした広告のみ集計" if no in (28,29,30,31) else ""
     if flaky: note = (note+"／" if note else "") + "検索時に広告ライブラリが不調で、0件が正しいか確認できず"
+    if no in OVR: has, note = OVR[no][0], (note+"／" if note else "") + OVR[no][1]
     rows.append([no,c["name"],c["city"],has,act,fin,oldest,pages,appeal,rep,worst,hits,"／".join(c["queries"]),note])
 
 # 地域検索（リスト外の地元医院）
@@ -70,7 +74,9 @@ for r in res:
     if r["no"]: continue
     for ad in r["ads"]:
         blob = ad["advertiser"] + " " + ad["text"]
-        if not ad.get("id") or not MED.search(blob) or not re.search(LOC[r["city"]], blob): continue
+        if not ad.get("id") or not re.search(LOC[r["city"]], blob): continue
+        if not re.search(r"クリニック|医院|歯科|病院|皮膚科|眼科|形成外科|美容外科|内科|医師|ドクター", blob): continue
+        if re.search(r"美容室|ヘア|髪質|縮毛|整体|整骨|鍼|サロン|賃貸|マンション|入居者", blob): continue
         if any(p.search(blob) for p in listed): continue
         if re.search(r"求人|スタッフ募集|採用", ad["text"]): continue
         lv, hits = judge(ad, "婦人科・その他自由診療")
