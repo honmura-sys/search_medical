@@ -9,7 +9,7 @@ RULES = [
   "医療法第6条の5第2項第1号／GL第3-1 1(2)", "「日本一」「№１」「最高」等の最上級の表現…は、客観的な事実であったとしても、禁止される表現に該当する"),
  ("著名人", "高", r"芸能人|著名人|有名人|インフルエンサー|モデル御用達|テレビで話題|TV出演|メディア掲載|雑誌掲載",
   "医療法第6条の5第2項第1号／GL第3-1 1(2)", "著名人との関連性を強調するなど…表現は、…比較優良広告として取り扱う"),
- ("虚偽", "高", r"絶対|必ず|100\s?[%％]|痛みゼロ|痛くない|痛みなし|リスクなし|失敗しない|満足度\s?\d+|一日で全て",
+ ("虚偽", "高", r"絶対|必ず|100\s?[%％]|痛みゼロ|痛くない|痛みなし|痛み・出血なく|出血なく|傷跡が残らない|傷が残らない|リスクなし|失敗しない|満足度\s?\d+|一日で全て",
   "医療法第6条の5第1項／GL第3-1 1(1)", "「絶対安全な手術です！」「どんなに難しい症例でも必ず成功します」…「○％の満足度」（根拠・調査方法の提示がないもの）は虚偽広告"),
  ("体験談", "高", r"口コミ|クチコミ|体験談|患者様の声|お客様の声|感想|レビュー|★\s?4|評価\s?[45]\.\d",
   "医療法施行規則第1条の9第1号／GL第3-1 1(6)", "患者その他の者の主観又は伝聞に基づく、治療等の内容又は効果に関する体験談の広告をしてはならない"),
@@ -58,7 +58,11 @@ def main(src, dst):
             if not ad.get("id") or ad["id"] in seen: continue
             seen.add(ad["id"])
             medical = bool(MED.search(ad["advertiser"] + " " + ad["text"]))
-            level, hits = judge(ad, q["cat"]) if medical else ("対象外（医療機関以外）", [])
+            recruit = bool(re.search(r"求人|スタッフ募集|採用情報|看護師募集|大募集", ad["text"])) and not re.search(r"モニター", ad["text"])
+            if recruit:
+                medical, level, hits = False, "対象外（医療機関以外）", []
+            else:
+                level, hits = judge(ad, q["cat"]) if medical else ("対象外（医療機関以外）", [])
             rows.append({**ad, "cat": q["cat"], "kw": q["kw"], "total": q.get("total",""),
                          "medical": medical, "level": level, "hits": hits,
                          "url": f"https://www.facebook.com/ads/library/?id={ad['id']}"})
