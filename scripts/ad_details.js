@@ -44,7 +44,7 @@ function parseText(t){
 }
 async function listPage(ctx, pid){
   const p=await ctx.newPage(); const ids=new Set();
-  for (let a=0;a<3 && !ids.size;a++){
+  for (let a=0;a<(+process.env.LIST_TRIES||1) && !ids.size;a++){
     await p.goto(`https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=JP&view_all_page_id=${pid}&search_type=page&media_type=all`,{waitUntil:'domcontentloaded',timeout:60000});
     await p.waitForTimeout(10000);
     for(let s=0;s<8;s++){ const t=await p.innerText('body'); for(const m of t.matchAll(/ライブラリID[:：]\s*(\d+)/g)) ids.add(m[1]);
@@ -56,12 +56,13 @@ async function listPage(ctx, pid){
 (async()=>{
   const b=await chromium.launch(); const ctx=await b.newContext({locale:'ja-JP',viewport:{width:1280,height:1600}});
   for (const s of seeds){
-    if (out.pages[s.advertiser]?.done) continue;
+    if (out.pages[s.advertiser]?.done && (out.pages[s.advertiser].listed || !process.env.RELIST)) continue;
     const seed=await openAd(ctx, s.seed_id);
     const pm=seed&&seed.page.match(/facebook\.com\/([^/?]+)\/?$/); const pid=pm?pm[1]:'';
     let ids=[]; if(/^\d+$/.test(pid)) ids=await listPage(ctx,pid);
-    if(!ids.includes(s.seed_id)) ids.push(s.seed_id);
-    out.pages[s.advertiser]={page_id:pid,page_url:seed?seed.page:'',ids,done:false}; save();
+    const listed=ids.length>0;
+    for(const k of (s.known_ids||[s.seed_id])) if(!ids.includes(k)) ids.push(k);
+    out.pages[s.advertiser]={page_id:pid,page_url:seed?seed.page:'',ids,listed,done:false}; save();
     for (const id of ids){
       if (out.ads[id]) continue;
       const r=id===s.seed_id?seed:await openAd(ctx,id);
