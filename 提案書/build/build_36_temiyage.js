@@ -82,8 +82,8 @@ function note(slide, text, y = 6.35) {
 {
   const s = pres.addSlide({ masterName: "COVER" });
   s.addText("OBSERVATION REPORT", { x: 0.7, y: 1.45, w: 6, h: 0.25, fontSize: 9, bold: true, color: C.accent1, charSpacing: 3, margin: 0, isTextBox: true });
-  const L = ["315症例の実績が、", "「無料相談」の横並びに", "埋もれかけています"];
-  s.addShape(pres.shapes.RECTANGLE, { x: 0.7, y: 2.54 + 0.43, w: charW("「無料相談」の横並び", 38), h: 0.22, fill: { color: C.accent2 }, line: { type: "none" }, objectName: "cover-marker" });
+  const L = ["315症例の実績を、", "もっと前に出せる", "余地があります"];
+  s.addShape(pres.shapes.RECTANGLE, { x: 0.7, y: 2.54 + 0.43, w: charW("もっと前に出せる", 38), h: 0.22, fill: { color: C.accent2 }, line: { type: "none" }, objectName: "cover-marker" });
   L.forEach((t, i) => s.addText(t, { x: 0.7, y: 1.85 + i * 0.69, w: 10, h: 0.69, fontSize: 38, bold: true, color: C.text1, margin: 0, valign: "middle", isTextBox: true }));
   s.addShape(pres.shapes.LINE, { x: 0.7, y: 4.45, w: 0.4, h: 0, line: { color: C.accent1, width: 1.5 } });
   s.addText([
