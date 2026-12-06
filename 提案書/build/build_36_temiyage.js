@@ -8,6 +8,17 @@ const HERE = __dirname;
 const OUT = path.join(HERE, "..", "36_おきとう歯科クリニック_手土産.pptx");
 const LOGO = path.join(HERE, "logo.png");
 const QR = path.join(HERE, "qr.png");
+const IMG = (f) => path.join(HERE, "img", f);
+// 画像（スクリーンショット）。高さ h に合わせて幅を決め、細い枠と出典を付ける
+const SIZES = { "site_okito_top.png": [2560, 1560], "site_okito_building.png": [1020, 763], "meta_okito.png": [976, 1162], "meta_sakura.png": [976, 860], "meta_minamiaoyama.png": [972, 814] };
+function shot(slide, file, x, y, h, caption, alt) {
+  const [pw, ph] = SIZES[file];
+  const w = h * pw / ph;
+  slide.addImage({ path: IMG(file), x, y, w, h, altText: alt });
+  slide.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { type: "none" }, line: { color: HEX.rule, width: 0.75 }, objectName: "shot-frame" });
+  if (caption) slide.addText(caption, { x, y: y + h + 0.08, w: Math.max(w, 2.6), h: 0.25, fontSize: 9, color: C.accent3, margin: 0, isTextBox: true, objectName: "shot-caption" });
+  return w;
+}
 
 const THEME = {
   name: "Tetsudo Proposal",
@@ -84,12 +95,13 @@ function note(slide, text, y = 6.35) {
   s.addText("OBSERVATION REPORT", { x: 0.7, y: 1.45, w: 6, h: 0.25, fontSize: 9, bold: true, color: C.accent1, charSpacing: 3, margin: 0, isTextBox: true });
   const L = ["315症例の実績を、", "もっと前に出せる", "余地があります"];
   s.addShape(pres.shapes.RECTANGLE, { x: 0.7, y: 2.54 + 0.43, w: charW("もっと前に出せる", 38), h: 0.22, fill: { color: C.accent2 }, line: { type: "none" }, objectName: "cover-marker" });
-  L.forEach((t, i) => s.addText(t, { x: 0.7, y: 1.85 + i * 0.69, w: 10, h: 0.69, fontSize: 38, bold: true, color: C.text1, margin: 0, valign: "middle", isTextBox: true }));
+  L.forEach((t, i) => s.addText(t, { x: 0.7, y: 1.85 + i * 0.69, w: 7.4, h: 0.69, fontSize: 38, bold: true, color: C.text1, margin: 0, valign: "middle", isTextBox: true }));
   s.addShape(pres.shapes.LINE, { x: 0.7, y: 4.45, w: 0.4, h: 0, line: { color: C.accent1, width: 1.5 } });
   s.addText([
     { text: "おきとう歯科クリニック様のGoogle広告・Instagram広告と、", options: { breakLine: true } },
     { text: "福山でマウスピース矯正を打ち出す4院の広告を比べました。" },
-  ], { x: 0.7, y: 4.7, w: 11, h: 0.7, fontSize: 13, color: C.text2, margin: 0, valign: "top", isTextBox: true });
+  ], { x: 0.7, y: 4.7, w: 7.4, h: 0.7, fontSize: 13, color: C.text2, margin: 0, valign: "top", isTextBox: true });
+  shot(s, "site_okito_building.png", 8.35, 1.45, 3.2, "医院サイトより", "おきとう歯科クリニックの外観");
   s.addText("おきとう歯科クリニック様　2026年12月", { x: 0.7, y: 5.95, w: 8, h: 0.25, fontSize: 10, color: C.text1, margin: 0, isTextBox: true });
 }
 
@@ -126,6 +138,34 @@ function note(slide, text, y = 6.35) {
   note(s, "※ Google広告の透明性センター、Meta広告ライブラリ、医院サイト（okitodental.com）を2026年12月4〜6日に確認。計測コードは、ページを開いたときに読み込まれるものを見ています。", 6.35);
 }
 
+
+// ---- 2b 広告とサイトの実物 ----
+{
+  const s = pres.addSlide({ masterName: "CONTENT" });
+  s.addText("広告とサイトの実物", { placeholder: "eyebrow" });
+  title(s, ["Google・Instagram・サイトは、", "「315症例」で言葉がそろっている"], [[1, 0, 7]]);
+  lead(s, "ただ、Instagramの広告は押してもサイトに来ない作りです。ここから先は数えられません。", 2.2);
+  const top = 2.8, h = 3.2;
+  // Google 検索広告（透明性センターのプレビューから書き起こし）
+  const gx = 0.7, gw = 3.3;
+  s.addShape(pres.shapes.RECTANGLE, { x: gx, y: top, w: gw, h, fill: { color: "FFFFFF" }, line: { color: HEX.rule, width: 0.75 }, objectName: "google-ad-box" });
+  s.addText([
+    { text: "スポンサー　okitodental.com", options: { fontSize: 9, color: HEX.sub, breakLine: true } },
+    { text: "おきとう歯科クリニック - 福山インビザライン専門相談", options: { fontSize: 13, bold: true, color: "1A0DAB", breakLine: true } },
+    { text: "2021年〜2026年（2026年9月22日時点）315症例・完了率98.4%（中断5名）", options: { fontSize: 10, color: HEX.ink, breakLine: true } },
+    { text: " ", options: { fontSize: 6, breakLine: true } },
+    { text: "Googleマップの広告", options: { fontSize: 9, color: HEX.sub, breakLine: true } },
+    { text: "調整料込55万円～・完了率98.4%", options: { fontSize: 12, bold: true, color: HEX.ink, breakLine: true } },
+    { text: "インビザラインのご相談は、おきとう歯科クリニックへ。目立たない矯正の話からお伺いします。", options: { fontSize: 10, color: HEX.ink } },
+  ], { x: gx + 0.2, y: top + 0.2, w: gw - 0.4, h: h - 0.4, valign: "top", margin: 0, paraSpaceAfter: 4, isTextBox: true, objectName: "google-ad-text" });
+  s.addText("Google広告（透明性センターの表示から書き起こし）", { x: gx, y: top + h + 0.08, w: gw + 0.3, h: 0.25, fontSize: 9, color: C.accent3, margin: 0, isTextBox: true });
+  const mw = shot(s, "meta_okito.png", gx + gw + 0.3, top, h, "Instagram広告（Meta広告ライブラリ）", "おきとう歯科クリニックのInstagram広告");
+  const sx = gx + gw + 0.3 + mw + 0.3;
+  const sw = 12.63 - sx;
+  shot(s, "site_okito_top.png", sx, top, sw * 1560 / 2560, "医院サイト インビザラインのページ", "おきとう歯科クリニックのサイト");
+  note(s, "※ 2026年12月6日に各サービスの公開ページで確認。", 6.5);
+}
+
 // ---- 3 福山のマウスピース矯正の広告 ----
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
@@ -152,6 +192,21 @@ function note(slide, text, y = 6.35) {
   })));
   s.addTable([head, ...body], { x: 0.7, y: 2.85, w: 11.93, colW: [3.25, 1.2, 2.35, 3.0, 2.13], rowH: 0.48, valign: "middle", margin: [0, 0.08, 0, 0.08], objectName: "competitor-table" });
   note(s, "※ 2026年12月4日時点。本数は各サービスの公開ページで見つかった広告の数、開始日は見つかった広告の開始日です。「確認できず」は、広告の行き先がサイト外のため調べられなかったものです。", 6.2);
+}
+
+
+// ---- 3b 3院のInstagram広告を並べる ----
+{
+  const s = pres.addSlide({ masterName: "CONTENT" });
+  s.addText("福山の矯正のInstagram広告", { placeholder: "eyebrow" });
+  title(s, ["3院とも「目立たない矯正」を、", "似た言葉で呼びかけている"], [[1, 0, 5]]);
+  lead(s, "違いが出ているのは、症例数（おきとう）、月々の金額（さくら）、女性の医師（南青山）の3点です。", 2.2);
+  const top = 2.8, h = 3.2;
+  let x = 0.7;
+  [["meta_okito.png", "おきとう歯科（10月14日〜）"], ["meta_sakura.png", "さくら歯科（11月17日〜）"], ["meta_minamiaoyama.png", "南青山マウスピース矯正歯科 福山院（12月2日〜）"]].forEach(([f, cap]) => {
+    x += shot(s, f, x, top, h, cap, cap + "のInstagram広告") + 0.4;
+  });
+  note(s, "※ Meta広告ライブラリで2026年12月6日に確認。動画の広告は、ライブラリ上で再生されない部分を省いています。", 6.5);
 }
 
 // ---- 4 全国の歯科のMeta広告 ----
