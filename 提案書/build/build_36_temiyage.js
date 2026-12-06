@@ -78,70 +78,68 @@ function note(slide, text, y = 6.35) {
   slide.addText(text, { x: 0.7, y, w: 11.93, h: 0.4, fontSize: 10, color: C.accent3, margin: 0, valign: "top", isTextBox: true, objectName: "note" });
 }
 
-// ---- 1 表紙 ----
+// ---- 1 表紙（相手の状況を一言で） ----
 {
   const s = pres.addSlide({ masterName: "COVER" });
   s.addText("OBSERVATION REPORT", { x: 0.7, y: 1.45, w: 6, h: 0.25, fontSize: 9, bold: true, color: C.accent1, charSpacing: 3, margin: 0, isTextBox: true });
-  const L = ["先生の医院と、", "福山の矯正の広告を", "外から見てみました"];
-  // マーカー：2行目「福山の矯正の広告」
-  s.addShape(pres.shapes.RECTANGLE, { x: 0.7, y: 2.54 + 0.43, w: charW("福山の矯正の広告", 38), h: 0.22, fill: { color: C.accent2 }, line: { type: "none" }, objectName: "cover-marker" });
+  const L = ["315症例の実績が、", "「無料相談」の横並びに", "埋もれかけています"];
+  s.addShape(pres.shapes.RECTANGLE, { x: 0.7, y: 2.54 + 0.43, w: charW("「無料相談」の横並び", 38), h: 0.22, fill: { color: C.accent2 }, line: { type: "none" }, objectName: "cover-marker" });
   L.forEach((t, i) => s.addText(t, { x: 0.7, y: 1.85 + i * 0.69, w: 10, h: 0.69, fontSize: 38, bold: true, color: C.text1, margin: 0, valign: "middle", isTextBox: true }));
   s.addShape(pres.shapes.LINE, { x: 0.7, y: 4.45, w: 0.4, h: 0, line: { color: C.accent1, width: 1.5 } });
   s.addText([
-    { text: "Googleとインスタグラムに出ている広告を、患者さんの目線で調べてまとめました。", options: { breakLine: true } },
-    { text: "お話をうかがうときのたたき台にしていただければ幸いです。" },
+    { text: "おきとう歯科クリニック様のGoogle広告・Instagram広告と、", options: { breakLine: true } },
+    { text: "福山でマウスピース矯正を打ち出す4院の広告を比べました。" },
   ], { x: 0.7, y: 4.7, w: 11, h: 0.7, fontSize: 13, color: C.text2, margin: 0, valign: "top", isTextBox: true });
   s.addText("おきとう歯科クリニック様　2026年12月", { x: 0.7, y: 5.95, w: 8, h: 0.25, fontSize: 10, color: C.text1, margin: 0, isTextBox: true });
 }
 
-// ---- 2 先生の医院の広告の今 ----
+// ---- 2 おきとう歯科の広告 ----
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  s.addText("先生の医院の広告の今", { placeholder: "eyebrow" });
-  const L = ["Googleでは1年続けて、", "すでに探している人に届いています"];
-  title(s, L, [[1, 0, 8]]);
-  lead(s, "見つかった広告をもとに、広告ごとに「誰に」「どこへ案内しているか」を整理しました。", 2.2);
+  s.addText("おきとう歯科の広告", { placeholder: "eyebrow" });
+  title(s, ["Google広告は12本、1年継続。", "「探している人」への備えは、もう厚い"], [[1, 0, 8]]);
+  lead(s, "一方で、広告からどれだけ相談が生まれたかを、サイト側で数える仕組みは見当たりません。", 2.2);
 
   const rows = [
-    ["期間", "2025年12月から今も続いている（約1年）", "2026年10月14日から"],
-    ["種類と数", "検索・Googleマップ・画像・動画で12件", "インスタグラムの画像で1件"],
-    ["話しかけている相手", "「インビザライン 福山」などで探している人", "「目立つのは嫌」と感じている、まだ探していない人"],
-    ["押したあとの行き先", "医院のインビザラインのページ、電話、道案内", "インスタグラムの中の案内ページ"],
+    ["いつから", "2025年12月〜現在（約1年）", "2026年10月14日〜"],
+    ["本数と形", "12本（検索・Googleマップ・画像・動画）", "1本（画像）"],
+    ["誰に", "「インビザライン 福山」で探している人", "「目立つのは嫌」と感じ、まだ探していない人"],
+    ["押した先", "医院サイトのインビザラインのページ", "Instagramの中の案内ページ"],
+    ["成果の計測", "サイトに広告の計測コードは見当たらず", "Instagram内で完結し、サイトに来たか追えない"],
   ];
   const colX = [0.7, 2.9, 7.9], colW = [2.0, 4.8, 4.73];
-  const top = 2.95;
-  // 列見出し
-  [["", 0], ["Google広告", 1], ["インスタグラム広告", 2]].forEach(([t, i]) => {
-    if (!t) return;
+  const top = 2.85;
+  [["Google（探している人へ）", 1], ["Instagram（まだ探していない人へ）", 2]].forEach(([t, i]) => {
     s.addShape(pres.shapes.LINE, { x: colX[i], y: top, w: colW[i], h: 0, line: { color: C.accent1, width: 1.25 } });
     s.addText(t, { x: colX[i], y: top + 0.1, w: colW[i], h: 0.4, fontSize: 15, bold: true, color: C.accent1, margin: 0, isTextBox: true });
   });
-  const rh = 0.66;
+  const rh = 0.56;
   rows.forEach((r, k) => {
     const y = top + 0.6 + k * rh;
+    const last = k === rows.length - 1;
     s.addShape(pres.shapes.LINE, { x: 0.7, y, w: 11.93, h: 0, line: { color: C.accent4, width: 0.75 } });
-    s.addText(r[0], { x: colX[0], y: y + 0.08, w: colW[0], h: rh - 0.12, fontSize: 11, color: C.accent3, margin: 0, valign: "top", isTextBox: true });
-    s.addText(r[1], { x: colX[1], y: y + 0.08, w: colW[1] - 0.15, h: rh - 0.12, fontSize: 13, color: C.text1, margin: 0, valign: "top", isTextBox: true });
-    s.addText(r[2], { x: colX[2], y: y + 0.08, w: colW[2], h: rh - 0.12, fontSize: 13, color: C.text1, margin: 0, valign: "top", isTextBox: true });
+    if (last) s.addShape(pres.shapes.RECTANGLE, { x: 0.7, y: y + 0.01, w: 11.93, h: rh - 0.02, fill: { color: "EEF3FB" }, line: { type: "none" }, objectName: "highlight-row" });
+    s.addText(r[0], { x: colX[0] + 0.05, y: y + 0.1, w: colW[0], h: rh - 0.15, fontSize: 11, color: last ? C.accent1 : C.accent3, bold: last, margin: 0, valign: "top", isTextBox: true });
+    s.addText(r[1], { x: colX[1], y: y + 0.1, w: colW[1] - 0.15, h: rh - 0.15, fontSize: 13, color: C.text1, bold: last, margin: 0, valign: "top", isTextBox: true });
+    s.addText(r[2], { x: colX[2], y: y + 0.1, w: colW[2], h: rh - 0.15, fontSize: 13, color: C.text1, bold: last, margin: 0, valign: "top", isTextBox: true });
   });
-  note(s, "※ Googleの広告の透明性センターと、Metaの広告ライブラリで公開されている広告を、2026年12月4日に調べました。見つからなかった広告もあり得ます。", 6.3);
+  note(s, "※ Google広告の透明性センター、Meta広告ライブラリ、医院サイト（okitodental.com）を2026年12月4〜6日に確認。計測コードは、ページを開いたときに読み込まれるものを見ています。", 6.35);
 }
 
-// ---- 3 周りの医院の動き ----
+// ---- 3 福山のマウスピース矯正の広告 ----
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  s.addText("周りの医院の動き", { placeholder: "eyebrow" });
-  const L = ["福山のマウスピース矯正の広告は、", "検索でもインスタグラムでも増えています"];
-  title(s, L, [[1, 0, 10]]);
-  lead(s, "同じ商圏で、マウスピース矯正の広告を出している医院を並べました（2026年12月4日時点）。", 2.2);
+  s.addText("福山のマウスピース矯正の広告", { placeholder: "eyebrow" });
+  title(s, ["Instagramの矯正広告、", "この2か月で3院が出稿を始めた"], [[1, 0, 9]]);
+  lead(s, "検索はさくら歯科と2強。12月2日には、大手チェーンがInstagramに加わりました。", 2.2);
 
-  const hdr = ["医院", "Googleの広告", "インスタ・Facebookの広告", "押したあとの行き先", "効果の計測"];
+  const hdr = ["医院", "Google広告", "Instagram・Facebook", "押した先", "サイトでの計測"];
   const data = [
-    ["おきとう歯科クリニック（神辺町）", "12件", "画像1件（10月から）", "インスタグラムの中の案内ページ", "確認できず"],
-    ["さくら歯科クリニック（府中市）", "26件", "動画（11月から）", "医院のページ → Web予約", "GoogleとMetaの両方"],
-    ["南青山マウスピース矯正歯科 福山院", "なし", "動画（12月2日から）", "医院のページ → Web予約・LINE", "Metaとアクセス解析"],
-    ["すずき歯科クリニック（春日町）", "5件", "画像・動画", "インスタグラムのプロフィール", "確認できず"],
-    ["越智歯科昭和町医院", "3件", "動画（5月から）", "医院のページ → Web予約", "アクセス解析のみ"],
+    ["おきとう歯科クリニック（神辺町）", "12本", "画像（10月14日〜）", "Instagram内の案内ページ", "見当たらず"],
+    ["さくら歯科クリニック（府中市）", "26本", "動画（11月17日〜）", "医院サイト → Web予約", "Google・Metaとも"],
+    ["南青山マウスピース矯正歯科 福山院", "なし", "動画（12月2日〜）", "医院サイト → Web予約・LINE", "Meta・アクセス解析"],
+    ["すずき歯科クリニック（春日町）", "5本", "画像・動画", "Instagramのプロフィール", "確認できず"],
+    ["越智歯科昭和町医院", "3本", "動画（5月〜）", "医院サイト → Web予約", "アクセス解析のみ"],
   ];
   const head = hdr.map((t) => ({ text: t, options: { bold: true, color: C.accent1, fontSize: 11, border: [{ type: "none" }, { type: "none" }, { pt: 1.25, color: HEX.blue }, { type: "none" }] } }));
   const body = data.map((r, i) => r.map((t, j) => ({
@@ -152,28 +150,23 @@ function note(slide, text, y = 6.35) {
       border: [{ type: "none" }, { type: "none" }, { pt: 0.75, color: HEX.rule }, { type: "none" }],
     },
   })));
-  s.addTable([head, ...body], { x: 0.7, y: 2.85, w: 11.93, colW: [3.15, 1.25, 2.35, 2.95, 2.23], rowH: 0.44, valign: "middle", margin: [0, 0.08, 0, 0.08], objectName: "competitor-table" });
-  s.addText([
-    { text: "検索の広告は、さくら歯科と先生の医院が中心です。", options: { breakLine: true } },
-    { text: "インスタグラム・Facebookには、12月から大手チェーンも加わりました。" },
-  ], { x: 0.7, y: 5.68, w: 11.93, h: 0.6, fontSize: 13, color: C.text1, margin: 0, valign: "top", isTextBox: true });
-  note(s, "※ 効果の計測は、広告から開くページに計測のしくみが入っているかを外から見たものです。広告の中で完結するページや、開けなかったページは「確認できず」としています。", 6.4);
+  s.addTable([head, ...body], { x: 0.7, y: 2.85, w: 11.93, colW: [3.25, 1.2, 2.35, 3.0, 2.13], rowH: 0.48, valign: "middle", margin: [0, 0.08, 0, 0.08], objectName: "competitor-table" });
+  note(s, "※ 2026年12月4日時点。本数は各サービスの公開ページで見つかった広告の数、開始日は見つかった広告の開始日です。「確認できず」は、広告の行き先がサイト外のため調べられなかったものです。", 6.2);
 }
 
-// ---- 4 全国の傾向 ----
+// ---- 4 全国の歯科のMeta広告 ----
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  s.addText("全国の歯科の広告の傾向", { placeholder: "eyebrow" });
-  const L = ["長く続いている歯科の広告は、", "「通いやすさ」と「安心」を伝えています"];
-  title(s, L, [[1, 0, 16]]);
-  lead(s, "反応がない広告は止められるので、長く続いている広告ほど、反応がある言葉を使っていると考えられます。", 2.2);
+  s.addText("全国の歯科のMeta広告 79件", { placeholder: "eyebrow" });
+  title(s, ["半年以上続く広告は「通いやすさ」を語り、", "「無料」をほとんど語らない"], [[0, 9, 16]]);
+  lead(s, "反応のない広告は止められます。長く残っている言葉ほど、患者に効いている可能性が高いと言えます。", 2.2);
 
   const cats = ["通いやすさ（駅・土日・駐車場）", "料金を出している", "症例数・実績", "医師の資格（認定医など）", "痛み・不安への配慮", "無料相談", "キャンペーン・期間限定"];
   s.addChart(pres.charts.BAR, [
-    { name: "180日以上続いている広告（42件）", labels: cats, values: [36, 17, 17, 14, 12, 2, 2] },
-    { name: "始まって60日未満の広告（14件）", labels: cats, values: [14, 21, 7, 0, 0, 29, 29] },
+    { name: "半年以上続いている広告（42件）", labels: cats, values: [36, 17, 17, 14, 12, 2, 2] },
+    { name: "始まって2か月未満の広告（14件）", labels: cats, values: [14, 21, 7, 0, 0, 29, 29] },
   ], {
-    x: 0.6, y: 2.75, w: 8.2, h: 3.55, barDir: "bar", barGrouping: "clustered", barGapWidthPct: 60,
+    x: 0.6, y: 2.75, w: 8.0, h: 3.5, barDir: "bar", barGrouping: "clustered", barGapWidthPct: 60,
     catAxisOrientation: "maxMin", valAxisHidden: true, valAxisMaxVal: 40, valAxisMinVal: 0,
     chartColors: [HEX.blue, HEX.mark],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: '0"%"', dataLabelFontSize: 10, dataLabelColor: HEX.ink, dataLabelFontFace: "+mn-lt",
@@ -182,31 +175,29 @@ function note(slide, text, y = 6.35) {
     showLegend: true, legendPos: "t", legendFontSize: 10, legendColor: HEX.sub, legendFontFace: "+mn-lt",
     showTitle: false, objectName: "trend-chart",
   });
-  // 右側：読み取り
-  const items = [
-    ["1", "長く続く広告", "通いやすさ・資格・痛みへの配慮を伝える"],
-    ["2", "新しい広告", "「無料相談」「キャンペーン」が多い"],
-    ["3", "福山では", "矯正の多くが「無料相談」を前に出す"],
+  const stats = [
+    ["36%", "半年以上続く広告のうち、「通いやすさ」を伝えている割合"],
+    ["2%", "同じく、「無料相談」を打ち出している割合"],
+    ["4院中3院", "福山でマウスピース矯正の広告を出す医院のうち、「無料相談」を打ち出している数"],
   ];
-  items.forEach(([n, h, b], i) => {
+  stats.forEach(([n, b], i) => {
     const y = 2.85 + i * 1.12;
-    s.addShape(pres.shapes.LINE, { x: 9.2, y, w: 3.43, h: 0, line: { color: C.accent1, width: 1 } });
-    s.addText(n, { x: 9.2, y: y + 0.08, w: 0.4, h: 0.4, fontSize: 18, bold: true, color: C.accent1, margin: 0, isTextBox: true });
-    s.addText(h, { x: 9.6, y: y + 0.1, w: 3.0, h: 0.32, fontSize: 13, bold: true, color: C.text1, margin: 0, isTextBox: true });
-    s.addText(b, { x: 9.2, y: y + 0.48, w: 3.43, h: 0.55, fontSize: 11, color: C.text2, margin: 0, valign: "top", isTextBox: true });
+    s.addShape(pres.shapes.LINE, { x: 9.0, y, w: 3.63, h: 0, line: { color: C.accent1, width: 1 } });
+    s.addText(n, { x: 9.0, y: y + 0.06, w: 3.63, h: 0.5, fontSize: 26, bold: true, color: C.accent1, margin: 0, isTextBox: true });
+    s.addText(b, { x: 9.0, y: y + 0.56, w: 3.63, h: 0.5, fontSize: 11, color: C.text2, margin: 0, valign: "top", isTextBox: true });
   });
-  note(s, "※ 2026年に配信中だった全国の医療系のMeta広告448件のうち、歯科の79件を、広告文に出てくる言葉で分類した割合です。件数が少ないため、傾向の目安としてご覧ください。", 6.4);
+  note(s, "※ 2026年に配信中だった全国の医療系Meta広告448件のうち歯科79件を、広告文の言葉で分類。件数が少ないため傾向の目安です。福山の4院は、南青山・おきとう・さくら・すずきの各歯科。", 6.35);
 }
 
-// ---- 5 お聞きしたいこと ----
+// ---- 5 次回お聞きしたいこと ----
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  s.addText("お聞きしたいこと", { placeholder: "eyebrow" });
-  title(s, ["先生のお考えをお聞かせください"], [[0, 0, 7]]);
+  s.addText("次回お聞きしたいこと", { placeholder: "eyebrow" });
+  title(s, ["数字の答え合わせを、させてください"], [[0, 3, 8]]);
   const cols = [
-    ["01", "広告の手ごたえ", ["広告を始めて、矯正の相談は増えましたか", "Googleとインスタ、どちらからの方が多いですか"]],
-    ["02", "患者さんのこと", ["どちらから、どんなきっかけで来られますか", "ほかの医院と比べて来られた方はいますか"]],
-    ["03", "伝えたいこと", ["一番伝えたい医院の強みは何ですか", "いまの広告で気になることはありますか"]],
+    ["01", "相談の数", ["広告を始めて、相談は増えたか", "GoogleとInstagram、どちら経由が多いか"]],
+    ["02", "来院の理由", ["どこから、何をきっかけに来たか", "他院と比べてから来た人はいるか"]],
+    ["03", "選ばれる理由", ["315症例のほかに、伝えたい強みは", "いまの広告で引っかかっている点は"]],
   ];
   cols.forEach(([n, h, qs], i) => {
     const x = 0.7 + i * 4.08;
@@ -215,7 +206,6 @@ function note(slide, text, y = 6.35) {
     s.addText(h, { x, y: 2.55, w: 3.78, h: 0.35, fontSize: 15, bold: true, color: C.text1, margin: 0, isTextBox: true });
     s.addText(qs.map((q, k) => ({ text: q, options: { bullet: true, breakLine: k < qs.length - 1 } })), { x, y: 2.98, w: 3.78, h: 0.95, fontSize: 12, color: C.text2, margin: 0, valign: "top", paraSpaceAfter: 4, isTextBox: true });
   });
-  // 連絡先
   s.addShape(pres.shapes.RECTANGLE, { x: 0.7, y: 4.35, w: 11.93, h: 1.95, fill: { color: "FFFFFF" }, line: { color: C.text1, width: 1 }, objectName: "contact-box" });
   s.addImage({ path: LOGO, x: 1.05, y: 5.1, w: 1.44, h: 0.36, altText: "株式会社鉄道広告" });
   s.addText([
