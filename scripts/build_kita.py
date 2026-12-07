@@ -67,7 +67,9 @@ H1 = ['順位', 'No', '院名', 'HP', 'Meta広告', 'Meta広告の中身', 'Goog
 rows1 = []
 LIM = ('Meta：広告ライブラリ（日本・配信中＋過去）を院名・ドメインで検索、2026/12/7。'
        'Google：広告の透明性センター（日本・全期間）でドメインと院名・法人名を検索、2026/12/7。HP：スマホ表示で開き、読み込み時に動くタグを確認（予約ボタンを押したときのイベントは未確認）')
+EXCL = {26: ('VIVACE CLINIC 福山院', 'VIVACE CLINIC GROUPの1院（和歌山院あり、倉敷院開院予定）。Google広告14件は院ではなく広告運用会社（TKNOTT株式会社）名義で運用。HPもグループ共通（vivace-clinic.com）で、広告・計測は本部判断と見られるため除外')}
 for c in C:
+    if c[1] in EXCL: continue
     r, no, name, url, meta, mbody, gdef, gbody, rsv, cv, sales = c
     v = lp.get(url)
     rows1.append([r, no, name, url, meta, mbody, gdef, gbody, rsv, tags(v) if v and v.get('status') == 200 else '確認できず', cv, sales, LIM])
@@ -102,8 +104,9 @@ def sheet(ws, H, rows, widths):
         for cc in row: cc.alignment = Alignment(wrap_text=True, vertical='top')
     for i, w in enumerate(widths): ws.column_dimensions[ws.cell(1, i + 1).column_letter].width = w
     ws.freeze_panes = 'D2'
-ws = wb.active; ws.title = '北口7院_まとめ'
+ws = wb.active; ws.title = '北口6院_まとめ'
 sheet(ws, H1, rows1, [6, 5, 26, 28, 14, 50, 30, 50, 30, 34, 50, 50, 40])
+sheet(wb.create_sheet('除外した院'), ['No', '院名', '除外の理由'], [[k, v[0], v[1]] for k, v in EXCL.items()], [6, 26, 100])
 sheet(wb.create_sheet('おきとう歯科_広告一覧'), H2, rows2, [16, 22, 20, 8, 8, 8, 70, 26, 40, 40])
 if G:
     H3 = ['検索', '広告主', '最終掲載日', '形式', 'バリエーション数', '文面（プレビュー）', 'URL']
