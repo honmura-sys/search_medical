@@ -1,0 +1,54 @@
+{
+ "https://okitodental.com/": {
+  "url": "https://okitodental.com/",
+  "status": 200,
+  "final_url": "https://okitodental.com/",
+  "title": "マウスピース矯正の特徴と流れ｜福山市神辺町のおきとう歯科クリニック",
+  "meta_pixel_ids": [],
+  "meta_events": [],
+  "ga4": [],
+  "ua": [],
+  "google_ads": [],
+  "gtm": [],
+  "line_tag": [],
+  "other_tags": [],
+  "tel": [],
+  "line": [],
+  "rsv": [
+   "https://plus.dentamap.jp/apl/netuser/?id=2617"
+  ],
+  "forms": 0,
+  "words": [
+   "予約"
+  ],
+  "blocked_hosts": [
+   "file.squarespace-cdn.com"
+  ]
+ },
+ "https://www.okitodental.com/福山市の/インビザライン": {
+  "url": "https://www.okitodental.com/福山市の/インビザライン",
+  "status": 404,
+  "final_url": "https://okitodental.com/%E7%A6%8F%E5%B1%B1%E5%B8%82%E3%81%AE/%E3%82%A4%E3%83%B3%E3%83%93%E3%82%B6%E3%83%A9%E3%82%A4%E3%83%B3",
+  "title": "マウスピース矯正",
+  "meta_pixel_ids": [],
+  "meta_events": [],
+  "ga4": [],
+  "ua": [],
+  "google_ads": [],
+  "gtm": [],
+  "line_tag": [],
+  "other_tags": [],
+  "tel": [],
+  "line": [],
+  "rsv": [
+   "https://plus.dentamap.jp/apl/netuser/?id=2617"
+  ],
+  "forms": 0,
+  "words": [
+   "予約"
+  ],
+  "blocked_hosts": [
+   "file.squarespace-cdn.com"
+  ]
+ }
+}

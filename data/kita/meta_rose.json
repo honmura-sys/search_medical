@@ -1,0 +1,32 @@
+[
+ {
+  "no": "k42",
+  "name": "ROSE CLINIC",
+  "q": "ローズクリニック 福山",
+  "st": "keyword_unordered",
+  "status": "all",
+  "total": "",
+  "ads": [],
+  "note": "対照検索で正常を確認した上で0件"
+ },
+ {
+  "no": "k42b",
+  "name": "ROSE CLINIC",
+  "q": "roseclinic-fukuyama",
+  "st": "keyword_unordered",
+  "status": "all",
+  "total": "",
+  "ads": [],
+  "note": "対照検索で正常を確認した上で0件"
+ },
+ {
+  "no": "k42c",
+  "name": "ROSE CLINIC",
+  "q": "アイネスフクヤマ",
+  "st": "keyword_unordered",
+  "status": "all",
+  "total": "",
+  "ads": [],
+  "note": "広告ライブラリが不調（対照検索も0件）"
+ }
+]

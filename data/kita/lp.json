@@ -1,0 +1,242 @@
+{
+ "https://irodori-oc.com/": {
+  "url": "https://irodori-oc.com/",
+  "status": 200,
+  "final_url": "https://irodori-oc.com/",
+  "title": "イロドリ矯正歯科 | 福山市の子どもから大人まで通える歯並び専門クリニック",
+  "meta_pixel_ids": [],
+  "meta_events": [],
+  "ga4": [
+   "G-W7MCENVLFR"
+  ],
+  "ua": [
+   "UA-145322622-1"
+  ],
+  "google_ads": [],
+  "gtm": [
+   "GTM-TP69NSK"
+  ],
+  "line_tag": [],
+  "other_tags": [],
+  "tel": [
+   "084-999-9020"
+  ],
+  "line": [],
+  "rsv": [
+   "https://irodori-oc.com/yoyaku/"
+  ],
+  "forms": 0,
+  "words": [
+   "WEB予約",
+   "予約"
+  ],
+  "blocked_hosts": [
+   "yubinbango.github.io",
+   "analytics.google.com",
+   "stats.g.doubleclick.net",
+   "www.google.com",
+   "maps.google.com"
+  ]
+ },
+ "https://roseclinic-fukuyama.com/": {
+  "url": "https://roseclinic-fukuyama.com/",
+  "status": 502,
+  "final_url": "https://roseclinic-fukuyama.com/",
+  "title": "",
+  "meta_pixel_ids": [],
+  "meta_events": [],
+  "ga4": [],
+  "ua": [],
+  "google_ads": [],
+  "gtm": [],
+  "line_tag": [],
+  "other_tags": [],
+  "tel": [],
+  "line": [],
+  "rsv": [],
+  "forms": 0,
+  "words": [],
+  "blocked_hosts": []
+ },
+ "https://vivace-clinic.com/": {
+  "url": "https://vivace-clinic.com/",
+  "status": 200,
+  "final_url": "https://vivace-clinic.com/",
+  "title": "VIVACE CLINIC | 医療レーザー脱毛院",
+  "meta_pixel_ids": [],
+  "meta_events": [],
+  "ga4": [
+   "G-7LS5KVT5S6"
+  ],
+  "ua": [],
+  "google_ads": [
+   "AW-10850228020"
+  ],
+  "gtm": [
+   "GTM-5J99C47V"
+  ],
+  "line_tag": [],
+  "other_tags": [],
+  "tel": [
+   "0120208838"
+  ],
+  "line": [],
+  "rsv": [],
+  "forms": 0,
+  "words": [
+   "WEB予約",
+   "無料カウンセリング",
+   "お問い合わせ",
+   "予約"
+  ],
+  "blocked_hosts": [
+   "kitchen.juicer.cc",
+   "analytics.google.com",
+   "stats.g.doubleclick.net",
+   "www.google.com",
+   "ad.doubleclick.net",
+   "s.w.org"
+  ]
+ },
+ "https://www.w-orthod.com/": {
+  "url": "https://www.w-orthod.com/",
+  "status": 200,
+  "final_url": "https://www.w-orthod.com/",
+  "title": "渡辺矯正歯科",
+  "meta_pixel_ids": [],
+  "meta_events": [],
+  "ga4": [],
+  "ua": [
+   "UA-47735430-1"
+  ],
+  "google_ads": [],
+  "gtm": [],
+  "line_tag": [],
+  "other_tags": [],
+  "tel": [],
+  "line": [],
+  "rsv": [],
+  "forms": 0,
+  "words": [
+   "お電話",
+   "お問い合わせ",
+   "予約"
+  ],
+  "blocked_hosts": []
+ },
+ "https://fukuyama-haisha.dental/": {
+  "url": "https://fukuyama-haisha.dental/",
+  "status": 200,
+  "final_url": "https://fukuyama-haisha.dental/",
+  "title": "福山市の歯医者ならファーストデンタル福山｜口腔外科医、麻酔認定医による完全無痛抜歯やインプラント",
+  "meta_pixel_ids": [],
+  "meta_events": [],
+  "ga4": [
+   "G-VMXTBQT0F8",
+   "G-M906ZGC6DS",
+   "G-7XBF5WXDYH"
+  ],
+  "ua": [
+   "UA-81905027-45"
+  ],
+  "google_ads": [],
+  "gtm": [
+   "GTM-K6M7KBFW"
+  ],
+  "line_tag": [],
+  "other_tags": [],
+  "tel": [
+   "084-926-7771",
+   "0849267771"
+  ],
+  "line": [],
+  "rsv": [],
+  "forms": 0,
+  "words": [
+   "ネット予約",
+   "お問い合わせ",
+   "予約"
+  ],
+  "blocked_hosts": [
+   "code.jquery.com",
+   "cdnjs.cloudflare.com",
+   "console.nomoca-ai.com",
+   "www.google.com"
+  ]
+ },
+ "https://www.araki-cl.com/": {
+  "url": "https://www.araki-cl.com/",
+  "status": 200,
+  "final_url": "https://www.araki-cl.com/",
+  "title": "トップページ | 荒木医院",
+  "meta_pixel_ids": [],
+  "meta_events": [],
+  "ga4": [
+   "G-WGJ35Q36CC"
+  ],
+  "ua": [
+   "UA-22935310-43"
+  ],
+  "google_ads": [],
+  "gtm": [
+   "GTM-P6325P3H"
+  ],
+  "line_tag": [],
+  "other_tags": [],
+  "tel": [
+   "084-922-0199"
+  ],
+  "line": [],
+  "rsv": [],
+  "forms": 0,
+  "words": [
+   "LINE",
+   "予約"
+  ],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net",
+   "cdnjs.cloudflare.com",
+   "code.jquery.com",
+   "ad.doubleclick.net",
+   "www.google.com",
+   "analytics.google.com",
+   "stats.g.doubleclick.net"
+  ]
+ },
+ "https://www.ogawa-ortho.com/": {
+  "url": "https://www.ogawa-ortho.com/",
+  "status": 200,
+  "final_url": "https://www.ogawa-ortho.com/",
+  "title": "小川矯正歯科｜広島県福山市の矯正専門歯科",
+  "meta_pixel_ids": [],
+  "meta_events": [],
+  "ga4": [
+   "G-56FLM0FXBE"
+  ],
+  "ua": [],
+  "google_ads": [],
+  "gtm": [
+   "GTM-M2RKVQF"
+  ],
+  "line_tag": [],
+  "other_tags": [],
+  "tel": [
+   "0849280118"
+  ],
+  "line": [],
+  "rsv": [
+   "https://apo-toolboxes.stransa.co.jp/user/web/68e2bb89d3e7c90359a14d4eac0d92aa/reservations"
+  ],
+  "forms": 0,
+  "words": [
+   "WEB予約",
+   "お電話",
+   "予約"
+  ],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net",
+   "ad.doubleclick.net",
+   "www.google.com"
+  ]
+ }
+}
