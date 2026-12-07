@@ -1,0 +1,720 @@
+{
+ "domains": {
+  "irodori-oc.com": {
+   "total": "0",
+   "sorry": false,
+   "advs": [],
+   "links": []
+  },
+  "roseclinic-fukuyama.com": {
+   "total": "0",
+   "sorry": false,
+   "advs": [],
+   "links": []
+  },
+  "vivace-clinic.com": {
+   "total": "14",
+   "sorry": false,
+   "advs": [
+    "TKNOTT株式会社"
+   ],
+   "links": [
+    "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR11190754632253046785?region=JP",
+    "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR13848968260352999425?region=JP",
+    "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR16767718289710252033?region=JP",
+    "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR10610024270140538881?region=JP",
+    "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR07479132783693004801?region=JP",
+    "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR00051205510635978753?region=JP",
+    "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR06990611856142368769?region=JP",
+    "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR13678347188416020481?region=JP",
+    "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR03358197390728232961?region=JP",
+    "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR17662902079649218561?region=JP",
+    "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR14304073586426511361?region=JP",
+    "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR12776722382052130817?region=JP",
+    "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR15810475641138053121?region=JP",
+    "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR07577564912902209537?region=JP"
+   ]
+  },
+  "w-orthod.com": {
+   "total": "0",
+   "sorry": false,
+   "advs": [],
+   "links": []
+  },
+  "fukuyama-haisha.dental": {
+   "total": "0",
+   "sorry": false,
+   "advs": [],
+   "links": []
+  },
+  "ogawa-ortho.com": {
+   "total": "0",
+   "sorry": false,
+   "advs": [],
+   "links": []
+  },
+  "okitodental.com": {
+   "total": "8",
+   "sorry": false,
+   "advs": [
+    "医療法人社団　碧雄会　おきとう歯科クリニック"
+   ],
+   "links": [
+    "https://adstransparency.google.com/advertiser/AR09500275141137924097/creative/CR14611365456934600705?region=JP",
+    "https://adstransparency.google.com/advertiser/AR09500275141137924097/creative/CR17487409080279498753?region=JP",
+    "https://adstransparency.google.com/advertiser/AR09500275141137924097/creative/CR01983388529761189889?region=JP",
+    "https://adstransparency.google.com/advertiser/AR09500275141137924097/creative/CR08427713754539491329?region=JP",
+    "https://adstransparency.google.com/advertiser/AR09500275141137924097/creative/CR10470641818197295105?region=JP",
+    "https://adstransparency.google.com/advertiser/AR09500275141137924097/creative/CR06078721854602739713?region=JP",
+    "https://adstransparency.google.com/advertiser/AR09500275141137924097/creative/CR09602267738105970689?region=JP",
+    "https://adstransparency.google.com/advertiser/AR09500275141137924097/creative/CR09103030497784627201?region=JP"
+   ]
+  }
+ },
+ "names": {
+  "イロドリ矯正歯科": {
+   "options": []
+  },
+  "ローズクリニック": {
+   "options": [
+    "医療法人社団　ローズレディースクリニック / 確認済み / 日本 / 約 7 件の広告"
+   ]
+  },
+  "VIVACE": {
+   "options": [
+    "vivace music pty ltd / 確認済み / オーストラリア / 約 4 件の広告",
+    "vivace-lab.com",
+    "moto-vivace.com",
+    "vivace-hair.com",
+    "vivace-clinic.com",
+    "vivace-okinawa.com",
+    "vivacemusic.com.au",
+    "lentoandvivace.com",
+    "vivace-beauty-clinic.com"
+   ]
+  },
+  "渡辺矯正歯科": {
+   "options": [
+    "医療法人社団医真会　渡辺矯正歯科クリニック / 確認済み / 日本 / 約 19 件の広告",
+    "渡辺矯正歯科 / 確認済み / 日本 / 約 6 件の広告"
+   ]
+  },
+  "ファーストデンタル": {
+   "options": [
+    "医療法人社団ファースト　成城ファーストデンタルクリニック / 確認済み / 日本 / 約 79 件の広告"
+   ]
+  },
+  "小川矯正歯科": {
+   "options": []
+  },
+  "彩生会": {
+   "options": []
+  },
+  "良凰会": {
+   "options": []
+  },
+  "恵聖会": {
+   "options": []
+  },
+  "英仁会": {
+   "options": [
+    "医療法人社団英仁会 鈴木歯科医院 / 確認済み / 日本 / 約 3 件の広告",
+    "医療法人英仁会 / 確認済み / 日本 / 約 1 件の広告"
+   ]
+  }
+ },
+ "creatives": [
+  {
+   "src": "domain vivace-clinic.com",
+   "url": "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR11190754632253046785?region=JP",
+   "advertiser": "TKNOTT株式会社",
+   "last": "2026年12月6日",
+   "format": "動画",
+   "notfound": false,
+   "total": 5,
+   "vars": [
+    {
+     "texts": [
+      "Visit advertiser Sponsored Sponsored · ⋮"
+     ],
+     "shot": "g2/google_c1_v1.png"
+    },
+    {
+     "texts": [
+      "Visit advertiser Sponsored Sponsored · ⋮"
+     ],
+     "shot": "g2/google_c1_v2.png"
+    },
+    {
+     "texts": [
+      "Visit advertiser Sponsored Sponsored · ⋮"
+     ],
+     "shot": "g2/google_c1_v3.png"
+    },
+    {
+     "texts": [
+      "Visit advertiser Sponsored Sponsored · ⋮"
+     ],
+     "shot": "g2/google_c1_v4.png"
+    },
+    {
+     "texts": [
+      "Visit advertiser Sponsored Sponsored · ⋮"
+     ],
+     "shot": "g2/google_c1_v5.png"
+    }
+   ]
+  },
+  {
+   "src": "domain vivace-clinic.com",
+   "url": "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR13848968260352999425?region=JP",
+   "advertiser": "TKNOTT株式会社",
+   "last": "2026年12月6日",
+   "format": "テキスト",
+   "notfound": false,
+   "total": 5,
+   "vars": [
+    {
+     "texts": [],
+     "shot": "g2/google_c2_v1.png"
+    },
+    {
+     "texts": [],
+     "shot": "g2/google_c2_v2.png"
+    },
+    {
+     "texts": [],
+     "shot": "g2/google_c2_v3.png"
+    },
+    {
+     "texts": [
+      "スポンサーvivace-clinic.comvivace-clinic.com福山駅から徒歩4分圏内<Rating (Reviews)> · <Distance><Open Hours> · レーザー脱毛サービス福山市元町１５−３１ 15番31号福山駅近くの医療脱毛なら当院へ。全身脱毛メニュー充実＆施術完了が早い。予約が取りやすく安心websitecalldirections"
+     ],
+     "shot": "g2/google_c2_v4.png"
+    },
+    {
+     "texts": [
+      "スポンサー医療脱毛VIVACE CLINIC 福山院（医療法人社団良凰会）<Rating (Reviews)> · <Distance><Open Hours> · レーザー脱毛サービス福山市元町１５−３１ 15番31号福山駅近くの医療脱毛なら当院へ。全身脱毛メニュー充実＆施術完了が早い。予約が取りやすく安心websitecalldirections"
+     ],
+     "shot": "g2/google_c2_v5.png"
+    }
+   ]
+  },
+  {
+   "src": "domain vivace-clinic.com",
+   "url": "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR16767718289710252033?region=JP",
+   "advertiser": "TKNOTT株式会社",
+   "last": "2026年12月5日",
+   "format": "画像",
+   "notfound": false,
+   "total": 3,
+   "vars": [
+    {
+     "texts": [],
+     "shot": "g2/google_c3_v1.png"
+    },
+    {
+     "texts": [],
+     "shot": "g2/google_c3_v2.png"
+    },
+    {
+     "texts": [],
+     "shot": "g2/google_c3_v3.png"
+    }
+   ]
+  },
+  {
+   "src": "domain vivace-clinic.com",
+   "url": "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR10610024270140538881?region=JP",
+   "advertiser": "TKNOTT株式会社",
+   "last": "2026年12月5日",
+   "format": "テキスト",
+   "notfound": false,
+   "total": 2,
+   "vars": [
+    {
+     "texts": [
+      "Search hereレーザー脱毛サービス関連度順営業中Top ratedスポンサー· VIVACE CLINIC医療脱毛VIVACE CLINIC 福山院（医療法人社団良凰会）4.1(251)·レーザー脱毛サービスOpen医療脱毛VIVACE CLINIC福山院｜レーザー脱毛専門院医療レーザー脱毛はVivace Clinic福山院へご相談ください。当院では脱毛を主体としており、痛みも少なくおすすめです。特に全身脱毛メニューを充実させておりますので、現在医療脱毛をお考えの方はお...経路案内電話ウェブサイト書籍"
+     ],
+     "shot": "g2/google_c4_v1.png"
+    },
+    {
+     "texts": [
+      "スポンサーVIVACE CLINIC<ランディング ページのコンテンツに基づいて動的に生成されます><ランディング ページのコンテンツに基づいて動的に生成されます><Rating (Reviews)> · <Distance><Open Hours> · レーザー脱毛サービス福山市元町１５−３１ 15番31号当院は医療脱毛専門院ですwebsitecalldirections"
+     ],
+     "shot": "g2/google_c4_v2.png"
+    }
+   ]
+  },
+  {
+   "src": "domain vivace-clinic.com",
+   "url": "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR07479132783693004801?region=JP",
+   "advertiser": "TKNOTT株式会社",
+   "last": "2026年12月5日",
+   "format": "画像",
+   "notfound": false,
+   "total": 2,
+   "vars": [
+    {
+     "texts": [],
+     "shot": "g2/google_c5_v1.png"
+    },
+    {
+     "texts": [],
+     "shot": "g2/google_c5_v2.png"
+    }
+   ]
+  },
+  {
+   "src": "domain vivace-clinic.com",
+   "url": "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR00051205510635978753?region=JP",
+   "advertiser": "TKNOTT株式会社",
+   "last": "2026年11月25日",
+   "format": "テキスト",
+   "notfound": false,
+   "total": 2,
+   "vars": [
+    {
+     "texts": [],
+     "shot": "g2/google_c6_v1.png"
+    },
+    {
+     "texts": [
+      "Search hereレーザー脱毛サービス関連度順営業中Top ratedスポンサー· スポンサー: VIVACE CLINIC医療脱毛VIVACE CLINIC 福山院（医療法人社団良凰会）4.1(251)·レーザー脱毛サービスOpenVIVACE CLINIC 福山院当院は医療脱毛専門院ですサイトにアクセス経路電話ウェブサイト"
+     ],
+     "shot": "g2/google_c6_v2.png"
+    }
+   ]
+  },
+  {
+   "src": "domain vivace-clinic.com",
+   "url": "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR06990611856142368769?region=JP",
+   "advertiser": "TKNOTT株式会社",
+   "last": "2026年9月8日",
+   "format": "画像",
+   "notfound": false,
+   "total": 3,
+   "vars": [
+    {
+     "texts": [],
+     "shot": "g2/google_c7_v1.png"
+    },
+    {
+     "texts": [],
+     "shot": "g2/google_c7_v2.png"
+    },
+    {
+     "texts": [],
+     "shot": "g2/google_c7_v3.png"
+    }
+   ]
+  },
+  {
+   "src": "domain vivace-clinic.com",
+   "url": "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR13678347188416020481?region=JP",
+   "advertiser": "TKNOTT株式会社",
+   "last": "2026年7月13日",
+   "format": "テキスト",
+   "notfound": false,
+   "total": 2,
+   "vars": [
+    {
+     "texts": [],
+     "shot": "g2/google_c8_v1.png"
+    },
+    {
+     "texts": [
+      "Search hereレーザー脱毛サービス関連度順営業中Top ratedスポンサー· スポンサー: VIVACE CLINIC医療脱毛VIVACE CLINIC 福山院（医療法人社団良凰会）4.1(251)·レーザー脱毛サービスOpenVIVACE CLINIC 福山院当院は医療脱毛専門院ですサイトにアクセス経路電話ウェブサイト"
+     ],
+     "shot": "g2/google_c8_v2.png"
+    }
+   ]
+  },
+  {
+   "src": "domain vivace-clinic.com",
+   "url": "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR03358197390728232961?region=JP",
+   "advertiser": "TKNOTT株式会社",
+   "last": "2026年6月23日",
+   "format": "テキスト",
+   "notfound": false,
+   "total": 1,
+   "vars": [
+    {
+     "texts": [
+      "Search hereレーザー脱毛サービス関連度順営業中Top ratedスポンサー· スポンサー: VIVACE CLINIC医療脱毛VIVACE CLINIC 福山院（医療法人社団良凰会）4.1(251)·レーザー脱毛サービスOpenVIVACE CLINIC 福山院脱毛未経験の方でも安心して通って頂けるように、ご不明な点等しっかりご説明させて頂きますサイトにアクセス経路電話ウェブサイト"
+     ],
+     "shot": "g2/google_c9_v1.png"
+    }
+   ]
+  },
+  {
+   "src": "domain vivace-clinic.com",
+   "url": "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR17662902079649218561?region=JP",
+   "advertiser": "TKNOTT株式会社",
+   "last": "2026年6月2日",
+   "format": "動画",
+   "notfound": false,
+   "total": 5,
+   "vars": [
+    {
+     "texts": [
+      "サイトを見るいいえはいサイトを見る医療脱毛VIVACE CLINIC 福山院（医療法人社団良凰会）福山で医療脱毛をお考えの方当院は医療脱毛専門院です開く10時00分～19時30分詳細"
+     ],
+     "shot": "g2/google_c10_v1.png"
+    },
+    {
+     "texts": [
+      "サイトを見るいいえはいサイトを見る医療脱毛VIVACE CLINIC 福山院（医療法人社団良凰会）福山で医療脱毛をお考えの方当院は医療脱毛専門院です開く10時00分～19時30分詳細"
+     ],
+     "shot": "g2/google_c10_v2.png"
+    },
+    {
+     "texts": [
+      "スポンサーvivace-clinic.com福山で医療脱毛をお考えの方<Rating (Reviews)> · <Distance><Open Hours> · レーザー脱毛サービス福山市元町１５−３１ 15番31号当院は医療脱毛専門院ですwebsitecalldirections"
+     ],
+     "shot": "g2/google_c10_v3.png"
+    },
+    {
+     "texts": [
+      "スポンサー医療脱毛VIVACE CLINIC 福山院（医療法人社団良凰会）<Rating (Reviews)> · <Distance><Open Hours> · レーザー脱毛サービス福山市元町１５−３１ 15番31号当院は医療脱毛専門院ですwebsitecalldirections"
+     ],
+     "shot": "g2/google_c10_v4.png"
+    },
+    {
+     "texts": [
+      "Search hereスポンサー医療脱毛VIVACE CLINIC 福山院（医療法人社団良凰会）5.0(100) · 1 kmOpen施術が丁寧で安心できる医療脱毛脱毛未経験の方でも安心して通って頂けるように、ご不明な点等しっかりご説明させて頂きます詳細 · www.vivace-clinic.com/DirectionsStartAskCall"
+     ],
+     "shot": "g2/google_c10_v5.png"
+    }
+   ]
+  },
+  {
+   "src": "domain vivace-clinic.com",
+   "url": "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR14304073586426511361?region=JP",
+   "advertiser": "TKNOTT株式会社",
+   "last": "2026年2月16日",
+   "format": "テキスト",
+   "notfound": false,
+   "total": 4,
+   "vars": [
+    {
+     "texts": [],
+     "shot": "g2/google_c11_v1.png"
+    },
+    {
+     "texts": [],
+     "shot": "g2/google_c11_v2.png"
+    },
+    {
+     "texts": [],
+     "shot": "g2/google_c11_v3.png"
+    },
+    {
+     "texts": [
+      "Search hereレーザー脱毛サービス関連度順営業中Top ratedスポンサー· スポンサー: vivace-clinic.com医療脱毛VIVACE CLINIC 福山院（医療法人社団良凰会）4.1(251)·レーザー脱毛サービスOpenメンズ脱毛ならVIVACE福山院へ福山駅徒歩4分のVIVACE福山院でひげ脱毛や全身脱毛が受けられる医療脱毛クリニックへサイトにアクセス経路電話ウェブサイト"
+     ],
+     "shot": "g2/google_c11_v4.png"
+    }
+   ]
+  },
+  {
+   "src": "domain vivace-clinic.com",
+   "url": "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR12776722382052130817?region=JP",
+   "advertiser": "TKNOTT株式会社",
+   "last": "2026年2月16日",
+   "format": "テキスト",
+   "notfound": false,
+   "total": 5,
+   "vars": [
+    {
+     "texts": [],
+     "shot": "g2/google_c12_v1.png"
+    },
+    {
+     "texts": [],
+     "shot": "g2/google_c12_v2.png"
+    },
+    {
+     "texts": [
+      "Search hereレーザー脱毛サービス関連度順営業中Top ratedスポンサー· スポンサー: vivace-clinic.com医療脱毛VIVACE CLINIC 福山院（医療法人社団良凰会）4.1(251)·レーザー脱毛サービスOpen医療レーザー脱毛専門クリニック福山駅から徒歩約4分圏内の好立地です。全身脱毛メニューが特に充実している医療脱毛クリニックサイトにアクセス経路電話ウェブサイト"
+     ],
+     "shot": "g2/google_c12_v3.png"
+    },
+    {
+     "texts": [
+      "<Distance>スポンサー医療脱毛VIVACE CLINIC 福山院（医療法人社団良凰会）福山市元町１５−３１ 15番31号, 広島県"
+     ],
+     "shot": "g2/google_c12_v4.png"
+    },
+    {
+     "texts": [
+      "Search hereスポンサー医療脱毛VIVACE CLINIC 福山院（医療法人社団良凰会）5.0(196)レーザー脱毛サービス · 1 kmOpen · 10時00分～19時30分メンズ医療脱毛はVIVACE福山院福山駅から徒歩約4分圏内の好立地です。全身脱毛メニューが特に充実している医療脱毛クリニックサイトを見る · vivace-clinic.comDirectionsStartAskCall"
+     ],
+     "shot": "g2/google_c12_v5.png"
+    }
+   ]
+  },
+  {
+   "src": "domain vivace-clinic.com",
+   "url": "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR15810475641138053121?region=JP",
+   "advertiser": "TKNOTT株式会社",
+   "last": "2026年2月10日",
+   "format": "テキスト",
+   "notfound": false,
+   "total": 1,
+   "vars": [
+    {
+     "texts": [],
+     "shot": "g2/google_c13_v1.png"
+    }
+   ]
+  },
+  {
+   "src": "domain vivace-clinic.com",
+   "url": "https://adstransparency.google.com/advertiser/AR00564622654204542977/creative/CR07577564912902209537?region=JP",
+   "advertiser": "TKNOTT株式会社",
+   "last": "2026年2月4日",
+   "format": "テキスト",
+   "notfound": false,
+   "total": 6,
+   "vars": [
+    {
+     "texts": [],
+     "shot": "g2/google_c14_v1.png"
+    },
+    {
+     "texts": [],
+     "shot": "g2/google_c14_v2.png"
+    },
+    {
+     "texts": [],
+     "shot": "g2/google_c14_v3.png"
+    },
+    {
+     "texts": [
+      "Search hereレーザー脱毛サービス関連度順営業中Top ratedスポンサー· スポンサー: vivace-clinic.com医療脱毛VIVACE CLINIC 福山院（医療法人社団良凰会）4.1(251)·レーザー脱毛サービスOpen医療脱毛で手軽に肌ケア福山駅徒歩圏内、医療脱毛専門クリニック。全身脱毛やセレクト脱毛で理想の肌をサポートします。サイトにアクセス経路電話ウェブサイト"
+     ],
+     "shot": "g2/google_c14_v4.png"
+    },
+    {
+     "texts": [
+      "<Distance>スポンサー医療脱毛VIVACE CLINIC 福山院（医療法人社団良凰会）福山市元町１５−３１ 15番31号, 広島県"
+     ],
+     "shot": "g2/google_c14_v5.png"
+    },
+    {
+     "texts": [
+      "Search hereスポンサー医療脱毛VIVACE CLINIC 福山院（医療法人社団良凰会）5.0(196)レーザー脱毛サービス · 1 kmOpen · 10時00分～19時30分福山市の医療脱毛でつるつる肌に福山駅徒歩圏内、医療脱毛専門クリニック。全身脱毛やセレクト脱毛で理想の肌をサポートします。サイトを見る · vivace-clinic.comDirectionsStartAskCall"
+     ],
+     "shot": "g2/google_c14_v6.png"
+    }
+   ]
+  },
+  {
+   "src": "domain okitodental.com",
+   "url": "https://adstransparency.google.com/advertiser/AR09500275141137924097/creative/CR14611365456934600705?region=JP",
+   "advertiser": "医療法人社団　碧雄会　おきとう歯科クリニック",
+   "last": "2026年12月6日",
+   "format": "テキスト",
+   "notfound": false,
+   "total": 3,
+   "vars": [
+    {
+     "texts": [
+      "⁦okitodental.com⁩⁦www.okitodental.com/福山市の/インビザライン⁩おきとう歯科クリニック - 福山インビザライン専門相談⁦2021年〜2026年（2026年9月22日時点）315症例・完了率98.4%（中断5名）⁩"
+     ],
+     "shot": "g2/google_c15_v1.png"
+    },
+    {
+     "texts": [
+      "Search here歯科医院関連度順営業中Top ratedスポンサー医療法人社団碧雄会おきとう歯科クリニック4.1(251)·歯科医院Openおきとう歯科クリニック透明マウスピースで目立たず取り外しできます。神辺町のおきとう歯科で矯正のご相談を受付中。経路案内電話ウェブサイト書籍"
+     ],
+     "shot": "g2/google_c15_v2.png"
+    },
+    {
+     "texts": [
+      "スポンサーokitodental.comおきとう歯科クリニック<Rating (Reviews)> · <Distance><Open Hours> · 歯科医院福山市神辺町新徳田3−丁目 495透明マウスピースで目立たず取り外しできます。神辺町のおきとう歯科で矯正のご相談を受付中。websitecalldirections"
+     ],
+     "shot": "g2/google_c15_v3.png"
+    }
+   ]
+  },
+  {
+   "src": "domain okitodental.com",
+   "url": "https://adstransparency.google.com/advertiser/AR09500275141137924097/creative/CR17487409080279498753?region=JP",
+   "advertiser": "医療法人社団　碧雄会　おきとう歯科クリニック",
+   "last": "2026年12月5日",
+   "format": "テキスト",
+   "notfound": false,
+   "total": 5,
+   "vars": [
+    {
+     "texts": [],
+     "shot": "g2/google_c16_v1.png"
+    },
+    {
+     "texts": [],
+     "shot": "g2/google_c16_v2.png"
+    },
+    {
+     "texts": [
+      "スポンサーokitodental.com精密検査と的確な診断の治療計画<Rating (Reviews)> · <Distance><Open Hours> · 歯科医院福山市神辺町新徳田3−丁目 495インビザラインのご相談は、おきとう歯科クリニックへ。目立たない矯正の話からお伺いします。websitecalldirections"
+     ],
+     "shot": "g2/google_c16_v3.png"
+    },
+    {
+     "texts": [
+      "スポンサー医療法人社団碧雄会おきとう歯科クリニック<Rating (Reviews)> · <Distance><Open Hours> · 歯科医院福山市神辺町新徳田3−丁目 495インビザラインのご相談は、おきとう歯科クリニックへ。目立たない矯正の話からお伺いします。websitecalldirections"
+     ],
+     "shot": "g2/google_c16_v4.png"
+    },
+    {
+     "texts": [
+      "Search here歯科医院関連度順営業中Top ratedスポンサー医療法人社団碧雄会おきとう歯科クリニック4.1(251)·歯科医院Open調整料込55万円～・完了率98.4%インビザラインのご相談は、おきとう歯科クリニックへ。目立たない矯正の話からお伺いします。経路案内電話ウェブサイト書籍"
+     ],
+     "shot": "g2/google_c16_v5.png"
+    }
+   ]
+  },
+  {
+   "src": "domain okitodental.com",
+   "url": "https://adstransparency.google.com/advertiser/AR09500275141137924097/creative/CR01983388529761189889?region=JP",
+   "advertiser": "医療法人社団　碧雄会　おきとう歯科クリニック",
+   "last": "2026年8月30日",
+   "format": "動画",
+   "notfound": false,
+   "total": 3,
+   "vars": [
+    {
+     "texts": [
+      "Visit advertiser Sponsored Sponsored · ⋮"
+     ],
+     "shot": "g2/google_c17_v1.png"
+    },
+    {
+     "texts": [
+      "Visit advertiser Sponsored Sponsored · ⋮"
+     ],
+     "shot": "g2/google_c17_v2.png"
+    },
+    {
+     "texts": [
+      "Visit advertiser Sponsored Sponsored · ⋮"
+     ],
+     "shot": "g2/google_c17_v3.png"
+    }
+   ]
+  },
+  {
+   "src": "domain okitodental.com",
+   "url": "https://adstransparency.google.com/advertiser/AR09500275141137924097/creative/CR08427713754539491329?region=JP",
+   "advertiser": "医療法人社団　碧雄会　おきとう歯科クリニック",
+   "last": "2026年8月30日",
+   "format": "テキスト",
+   "notfound": false,
+   "total": 3,
+   "vars": [
+    {
+     "texts": [
+      "スポンサーokitodental.com福山市神辺町｜インビザライン<Rating (Reviews)> · <Distance><Open Hours> · 歯科医院福山市神辺町新徳田3−丁目 4954つのプランから選択。前歯のみ最短3ヶ月から。全顎矯正対応。福山市神辺町で無料相談受付中。websitecalldirections"
+     ],
+     "shot": "g2/google_c18_v1.png"
+    },
+    {
+     "texts": [
+      "Search here歯科医院関連度順営業中Top ratedスポンサー医療法人社団碧雄会おきとう歯科クリニック4.1(251)·歯科医院Openリテーナー費用も含む明確料金4つのプランから選択。前歯のみ最短3ヶ月から。全顎矯正対応。福山市神辺町で無料相談受付中。経路案内電話ウェブサイト書籍"
+     ],
+     "shot": "g2/google_c18_v2.png"
+    },
+    {
+     "texts": [
+      "スポンサー医療法人社団碧雄会おきとう歯科クリニック<Rating (Reviews)> · <Distance><Open Hours> · 歯科医院福山市神辺町新徳田3−丁目 4954つのプランから選択。前歯のみ最短3ヶ月から。全顎矯正対応。福山市神辺町で無料相談受付中。websitecalldirections"
+     ],
+     "shot": "g2/google_c18_v3.png"
+    }
+   ]
+  },
+  {
+   "src": "domain okitodental.com",
+   "url": "https://adstransparency.google.com/advertiser/AR09500275141137924097/creative/CR10470641818197295105?region=JP",
+   "advertiser": "医療法人社団　碧雄会　おきとう歯科クリニック",
+   "last": "2026年8月30日",
+   "format": "テキスト",
+   "notfound": false,
+   "total": 2,
+   "vars": [
+    {
+     "texts": [],
+     "shot": "g2/google_c19_v1.png"
+    },
+    {
+     "texts": [
+      "スポンサーokitodental.com福山市で透明マウスピース矯正<Rating (Reviews)> · <Distance><Open Hours> · 歯科医院福山市神辺町新徳田3−丁目 4954つのプランから選択。前歯のみ最短3ヶ月から。全顎矯正対応。福山市神辺町で無料相談受付中。websitecalldirections"
+     ],
+     "shot": "g2/google_c19_v2.png"
+    }
+   ]
+  },
+  {
+   "src": "domain okitodental.com",
+   "url": "https://adstransparency.google.com/advertiser/AR09500275141137924097/creative/CR06078721854602739713?region=JP",
+   "advertiser": "医療法人社団　碧雄会　おきとう歯科クリニック",
+   "last": "2026年8月29日",
+   "format": "画像",
+   "notfound": false,
+   "total": 1,
+   "vars": [
+    {
+     "texts": [],
+     "shot": "g2/google_c20_v1.png"
+    }
+   ]
+  },
+  {
+   "src": "domain okitodental.com",
+   "url": "https://adstransparency.google.com/advertiser/AR09500275141137924097/creative/CR09602267738105970689?region=JP",
+   "advertiser": "医療法人社団　碧雄会　おきとう歯科クリニック",
+   "last": "2026年6月15日",
+   "format": "画像",
+   "notfound": false,
+   "total": 3,
+   "vars": [
+    {
+     "texts": [],
+     "shot": "g2/google_c21_v1.png"
+    },
+    {
+     "texts": [],
+     "shot": "g2/google_c21_v2.png"
+    },
+    {
+     "texts": [],
+     "shot": "g2/google_c21_v3.png"
+    }
+   ]
+  },
+  {
+   "src": "domain okitodental.com",
+   "url": "https://adstransparency.google.com/advertiser/AR09500275141137924097/creative/CR09103030497784627201?region=JP",
+   "advertiser": "医療法人社団　碧雄会　おきとう歯科クリニック",
+   "last": "2026年4月5日",
+   "format": "画像",
+   "notfound": false,
+   "total": 3,
+   "vars": [
+    {
+     "texts": [],
+     "shot": "g2/google_c22_v1.png"
+    },
+    {
+     "texts": [],
+     "shot": "g2/google_c22_v2.png"
+    },
+    {
+     "texts": [],
+     "shot": "g2/google_c22_v3.png"
+    }
+   ]
+  }
+ ]
+}

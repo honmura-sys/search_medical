@@ -30,23 +30,23 @@ def gcell(domain, default):
 
 GPEND = '未確認（Googleの透明性センターが一時的にアクセス制限中）'
 C = [  # 順位, No, 院名, url, Meta, Metaの中身, Google既定, Google補足, 予約導線, CVの取り方（見立て）, 営業での使い方
- (1, 9, 'イロドリ矯正歯科', 'https://irodori-oc.com/', 'なし', '', GPEND, '',
+ (1, 9, 'イロドリ矯正歯科', 'https://irodori-oc.com/', 'なし', '', 'なし（0件）', '',
   '自院のWeb予約ページ（/yoyaku/）、電話',
   'HPに来た人をWeb予約ページと電話で受ける形。GA4とGTMで来訪は計測しているが、広告タグはなく、ネット広告での集客はしていない',
   '広告で人を集める仕組みを持っていない＝駅で院名を覚えてもらい、検索→HP→Web予約に流す導線がそのまま使える'),
- (2, 42, 'ROSE CLINIC（ローズクリニック）', 'https://roseclinic-fukuyama.com/', 'なし', '', GPEND, '',
+ (2, 42, 'ROSE CLINIC（ローズクリニック）', 'https://roseclinic-fukuyama.com/', 'なし', '', 'なし（0件。名前が近い「ローズレディースクリニック」は別医院）', '',
   'HPを開けず確認できず（httpsの証明書が別サイトのもの）',
   'HPがブラウザで警告になり、ネット経由の予約が取りにくい状態。来院はほぼ紹介・通りがかり・Instagramと見られる',
   'HPが警告で開けない点は、先方も気づいていない可能性がある。訪問時の話題になる（直すまでは駅で見せても検索後の受け皿が弱い）'),
- (3, 26, 'VIVACE CLINIC 福山院', 'https://vivace-clinic.com/', 'なし', '', GPEND, '',
+ (3, 26, 'VIVACE CLINIC 福山院', 'https://vivace-clinic.com/', 'なし', '', 'あり（14件。広告主は代理店 TKNOTT株式会社、最終掲載2026/12/6＝配信中）', '医療脱毛の訴求。地図検索（ローカル検索広告）が中心で、ほかに画像・動画。主な文言：「福山駅から徒歩4分圏内」「福山駅近くの医療脱毛なら当院へ。全身脱毛メニュー充実＆施術完了が早い。予約が取りやすく安心」「メンズ脱毛ならVIVACE福山院へ」「当院は医療脱毛専門院です」。2026年2月から継続',
   'フリーダイヤル（新規／通院中で番号を分けている）',
-  'Google広告のコンバージョンタグ（AW-）を入れており、検索広告→HP→電話・予約の計測をしている可能性が高い。チェーンの本部側で運用',
+  '代理店（TKNOTT）がGoogleの地図検索・検索・画像・動画広告を運用し、HP→フリーダイヤル・予約へ。HPにGoogle広告のコンバージョンタグ（AW-）があり、広告からの予約・電話を計測している',
   'すでにネット広告で獲得単価を見ている院。「ネットで探す前に院名を知っている人を増やす」＝指名検索を増やす役割で提案'),
- (4, 23, '渡辺矯正歯科', 'https://www.w-orthod.com/', 'なし', '', GPEND, '',
+ (4, 23, '渡辺矯正歯科', 'https://www.w-orthod.com/', 'なし', '', 'なし（0件。同名の広告主「渡辺矯正歯科」は大阪市の別医院）', '',
   '電話（084-926-3200を文字で掲載。タップで発信するリンクやWeb予約はなし）',
   '計測タグもネット広告もない。HPは症例と治療費の説明が中心で、来院は紹介と電話が中心と見られる',
   'ネットを使っていない分、駅前で院名を覚えてもらう接点が効きやすい'),
- (5, 19, 'ファーストデンタル福山', 'https://fukuyama-haisha.dental/', 'なし', '', GPEND, '',
+ (5, 19, 'ファーストデンタル福山', 'https://fukuyama-haisha.dental/', 'なし', '', 'なし（0件。「成城ファーストデンタル」は別医院）', '',
   '予約フォーム（/contact/「インターネット予約」）、電話',
   'GA4を3つ・GTMを入れていて、HPの計測には手をかけている。HPの予約フォームと電話で受ける形。広告タグはない',
   '計測に関心がある院。サイネージ掲出前後で「院名の検索数」「電話数」を比べる効果測定の提案が通りやすい'),
@@ -56,26 +56,27 @@ C = [  # 順位, No, 院名, url, Meta, Metaの中身, Google既定, Google補�
   '電話（Meta広告も電話予約へ誘導）',
   'Meta広告で値引きを見せて電話で予約を取る形。広告のリンク先が開けず、HPにピクセルもないため、広告からの反応は計測できていない',
   '広告に前向きでキャンペーンを打つ院。ただ値引き表示は医療広告のルール上指摘されやすく、駅の表示は院名・診療内容・分数までに収める提案に'),
- (7, 22, '小川矯正歯科', 'https://www.ogawa-ortho.com/', 'なし', '', GPEND, '',
+ (7, 22, '小川矯正歯科', 'https://www.ogawa-ortho.com/', 'なし', '', 'なし（0件）', '',
   'Web予約（stransaの予約システム）、電話',
   'HP→Web予約の導線がある。GA4・GTMで来訪は計測、広告タグはない',
   'Web予約があるので、駅で院名→検索→Web予約の流れが作りやすい'),
 ]
 DOM = {1: 'irodori-oc.com', 2: 'roseclinic-fukuyama.com', 3: 'vivace-clinic.com', 4: 'w-orthod.com', 5: 'fukuyama-haisha.dental', 6: 'araki-cl.com', 7: 'ogawa-ortho.com'}
 
-H1 = ['順位', 'No', '院名', 'HP', 'Meta広告', 'Meta広告の中身', 'Google広告', 'HPの予約導線', 'HPの計測タグ', 'CVの取り方（見立て）', '営業での使い方', '確認方法と限界']
+H1 = ['順位', 'No', '院名', 'HP', 'Meta広告', 'Meta広告の中身', 'Google広告', 'Google広告の中身', 'HPの予約導線', 'HPの計測タグ', 'CVの取り方（見立て）', '営業での使い方', '確認方法と限界']
 rows1 = []
 LIM = ('Meta：広告ライブラリ（日本・配信中＋過去）を院名・ドメインで検索、2026/12/7。'
-       'Google：広告の透明性センター（日本・全期間）。HP：スマホ表示で開き、読み込み時に動くタグを確認（予約ボタンを押したときのイベントは未確認）')
+       'Google：広告の透明性センター（日本・全期間）でドメインと院名・法人名を検索、2026/12/7。HP：スマホ表示で開き、読み込み時に動くタグを確認（予約ボタンを押したときのイベントは未確認）')
 for c in C:
-    r, no, name, url, meta, mbody, gdef, _, rsv, cv, sales = c
+    r, no, name, url, meta, mbody, gdef, gbody, rsv, cv, sales = c
     v = lp.get(url)
-    rows1.append([r, no, name, url, meta, mbody, gcell(DOM[r], gdef), rsv, tags(v) if v and v.get('status') == 200 else '確認できず', cv, sales, LIM])
+    rows1.append([r, no, name, url, meta, mbody, gdef, gbody, rsv, tags(v) if v and v.get('status') == 200 else '確認できず', cv, sales, LIM])
 # おきとう（参考：リスト外）
 g_ok = len([x for x in gn if x['query'] == 'おきとう歯科0'])
 rows1.append(['参考', '', 'おきとう歯科クリニック（リスト外・神辺町）', 'https://okitodental.com/', 'あり（1件・配信中）',
   'インビザライン「315症例・完了率98.4%」「調整料込み55万円〜」「無料カウンセリング」。リンク先はMeta内の簡易LP（インスタントエクスペリエンス）',
-  gcell('okitodental.com', f'あり（{g_ok}件、2025/12〜2026/12/3）'),
+  f'あり（{g_ok}件。自院アカウント、最終掲載2026/12/6＝配信中。2025年12月から継続）',
+  'インビザラインの訴求。地図検索・検索・画像・動画。主な文言：「福山インビザライン専門相談」「315症例・完了率98.4%（中断5名）」「調整料込55万円～」「4つのプランから選択。前歯のみ最短3ヶ月から。全顎矯正対応。福山市神辺町で無料相談受付中」「透明マウスピースで目立たず取り外しできます」',
   'Web予約（デンタマップ）、フリーダイヤル', tags(olp) + '（Squarespace製のHP）',
   'Google検索・地図の広告とMeta広告でインビザラインを訴求→HPまたはMeta内LP→デンタマップでWeb予約／フリーダイヤル。HPに計測タグがなく、広告からの予約数は広告側で測れていない',
   '自費矯正の広告に月々予算を使っている院。北口サイネージの候補として追加を検討（駅から距離はある）', LIM])
@@ -86,13 +87,11 @@ rows2 = []
 a = det['2352301535519706']
 rows2.append(['Meta（Instagram）', '2352301535519706', a['start'] + ' 開始', a['status'], '画像', '1', a['body'], 'Meta内の簡易LP（fb.com/canvas_doc）',
               'https://www.facebook.com/ads/library/?id=2352301535519706', 'ボタン「詳しくはこちら」。院名・ドメイン・電話番号など5通りで検索して、見つかった広告はこの1件のみ'])
-for x in gn:
-    if x['query'] != 'おきとう歯科0': continue
-    parts = [p for p in (x.get('text') or '').split(' / ') if 'おきとう' in p or 'okitodental' in p]
-    rows2.append(['Google', x['url'].split('/creative/')[1].split('?')[0], x.get('last', '') + ' 最終掲載', '', x.get('format', ''), x.get('variations', '') or '',
-                  '\n'.join(dict.fromkeys(parts)), 'okitodental.com', x['url'],
-                  '文面は透明性センターのプレビューから取得。プレビューに他の広告の文面が混ざることがあり、どの広告の文面かは1件ずつは特定できていない'])
-
+for c in (G['creatives'] if G else []):
+    if 'おきとう' not in (c.get('advertiser') or ''): continue
+    txt = '\n'.join(dict.fromkeys(t for v in c.get('vars', []) for t in v['texts']))
+    rows2.append(['Google', c['url'].split('/creative/')[1].split('?')[0], (c.get('last') or '') + ' 最終掲載', '', c.get('format', ''), c.get('total', ''),
+                  txt or '（画像・動画のため文面は取得できず。透明性センターで表示可）', 'okitodental.com', c['url'], ''])
 wb = Workbook()
 def sheet(ws, H, rows, widths):
     ws.append(H)
@@ -104,14 +103,16 @@ def sheet(ws, H, rows, widths):
     for i, w in enumerate(widths): ws.column_dimensions[ws.cell(1, i + 1).column_letter].width = w
     ws.freeze_panes = 'D2'
 ws = wb.active; ws.title = '北口7院_まとめ'
-sheet(ws, H1, rows1, [6, 5, 26, 28, 14, 50, 30, 30, 34, 50, 50, 40])
+sheet(ws, H1, rows1, [6, 5, 26, 28, 14, 50, 30, 50, 30, 34, 50, 50, 40])
 sheet(wb.create_sheet('おきとう歯科_広告一覧'), H2, rows2, [16, 22, 20, 8, 8, 8, 70, 26, 40, 40])
 if G:
-    H3 = ['検索', '広告主', '最終掲載日', '形式', 'バリエーション数', '文面（プレビュー）', 'スクショ', 'URL']
+    H3 = ['検索', '広告主', '最終掲載日', '形式', 'バリエーション数', '文面（プレビュー）', 'URL']
     rows3 = [[c['src'], c.get('advertiser'), c.get('last'), c.get('format'), c.get('total'),
-              '\n'.join(t for v in c.get('vars', []) for t in v['texts'])[:2000], ', '.join(os.path.basename(v['shot']) for v in c.get('vars', [])), c['url']]
+              '\n'.join(dict.fromkeys(t for v in c.get('vars', []) for t in v['texts']))[:2000], c['url']]
+             for c in G['creatives']] if False else [[c['src'], c.get('advertiser'), c.get('last'), c.get('format'), c.get('total'),
+              '\n'.join(t for v in c.get('vars', []) for t in v['texts'])[:2000], c['url']]
              for c in G['creatives']]
-    sheet(wb.create_sheet('Google広告_詳細'), H3, rows3, [24, 24, 14, 8, 8, 80, 30, 40])
+    sheet(wb.create_sheet('Google広告_詳細'), H3, rows3, [24, 24, 14, 8, 8, 80, 40])
 wb.save(OUT + '.xlsx')
 with open(OUT + '.csv', 'w', newline='', encoding='utf-8-sig') as f:
     w = csv.writer(f); w.writerow(H1); w.writerows(rows1)
